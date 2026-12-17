@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import QuestionTypesExplorer from '../components/islands/QuestionTypesExplorer';
+import { QUIZORA_META } from '../data/quizora';
+---
+
+<BaseLayout
+  title="Features — Quizora Capabilities"
+  description="Explore Quizora 2.0.0's 9+1 question types, 5 built-in themes, native Windows offline playback, .quizx packaging, and local SQLite storage."
+>
+  <section class="section section--dark" style="padding-top: calc(var(--nav-height) + 56px);">
+    <div class="container">
+      <div class="section-header" style="max-width: 760px;">
+        <span class="pill pill--dark" style="width: fit-content;">Implemented Capabilities · v{QUIZORA_META.version}</span>
+        <h1 class="t-hero">Every feature built for real classrooms.</h1>
+        <p class="t-lead t-muted">
+          No bloated cloud dashboards. Only verified authoring, packaging, and offline presentation capabilities.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--grouped">
+    <div class="container">
+      <div class="section-header">
+        <span class="t-eyebrow" style="color: var(--q-brand-text-light);">Question Formats</span>
+        <h2 class="t-h2">9 core question types + legacy compatibility.</h2>
+      </div>
+      <QuestionTypesExplorer client:load />
+    </div>
+  </section>
+
+  <section class="section section--light">
+    <div class="container">
+      <div class="grid-2">
+        <article class="surface-card surface-card--light">
+          <span class="pill pill--light">Studio</span>
+          <h3 class="t-h3" style="margin-top: 14px;">Authoring &amp; Management</h3>
+          <ul class="t-body t-muted" style="margin-top: 12px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
+            <li>Dashboard, Quiz Library (search, favorites, archive), Multi-panel Editor, Templates, Media Library</li>
+            <li>Normalized local SQLite persistence (WAL mode, zero sign-in)</li>
+            <li>5 shared themes: Classic Blue, Midnight, Minimal Light, Neon, Classroom</li>
+            <li>9+1 question types, Undo/Redo, Inspector, and Quiz Preview</li>
+          </ul>
+        </article>
+        <article class="surface-card surface-card--light">
+          <span class="pill pill--light">Viewer</span>
+          <h3 class="t-h3" style="margin-top: 14px;">Offline Presentation</h3>
+          <ul class="t-body t-muted" style="margin-top: 12px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
+            <li>Native Windows Rust + Slint desktop app (<code class="t-mono">quizora-viewer.exe</code>) with <code class="t-mono">.quizx</code> file association</li>
+            <li>16:9 presentation stage &amp; Fullscreen (<code class="t-mono">F11</code>) mode</li>
+            <li>250ms live countdown timer, deterministic &amp; time-bonus scoring, instant feedback</li>
+            <li>Local SQLite Session History, ranked Leaderboard, and Restart</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

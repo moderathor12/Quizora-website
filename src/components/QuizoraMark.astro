@@ -1,0 +1,60 @@
+---
+interface Props {
+  size?: number;
+  surface?: 'dark' | 'light';
+  showWordmark?: boolean;
+  productLabel?: string;
+}
+
+const { size = 32, surface = 'dark', showWordmark = true, productLabel } = Astro.props;
+const markBg = surface === 'dark' ? '#3B82F6' : '#2459D6';
+const textColor = surface === 'dark' ? '#F8FAFC' : '#0F172A';
+const subColor = surface === 'dark' ? '#94A3B8' : '#475569';
+---
+
+<span class="q-mark" style={`--q-text:${textColor};--q-sub:${subColor};`}>
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 36 36"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <rect width="36" height="36" rx="9" fill={markBg} />
+    <circle cx="17" cy="17" r="8.5" stroke="#FFFFFF" stroke-width="3" />
+    <path d="M22.5 22.5L28 28" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
+    <path d="M15 13.5L20.5 17L15 20.5V13.5Z" fill="#60A5FA" />
+  </svg>
+  {showWordmark && (
+    <span class="q-mark__text">
+      <span class="q-mark__name" style={`font-size:${Math.round(size * 0.54)}px;`}>Quizora</span>
+      {productLabel && (
+        <span class="q-mark__sub" style={`font-size:${Math.round(size * 0.34)}px;`}>{productLabel}</span>
+      )}
+    </span>
+  )}
+</span>
+
+<style>
+  .q-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    user-select: none;
+  }
+  .q-mark__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.08;
+  }
+  .q-mark__name {
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--q-text);
+  }
+  .q-mark__sub {
+    font-weight: 500;
+    color: var(--q-sub);
+  }
+</style>

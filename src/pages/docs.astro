@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { QUIZORA_META } from '../data/quizora';
+import { withBase } from '../utils/paths';
+---
+
+<BaseLayout
+  title="Documentation — Quizora Guide"
+  description="Documentation for Quizora Studio, Quizora Viewer, the .quizx package specification, and offline classroom workflows."
+>
+  <section class="section section--dark" style="padding-top: calc(var(--nav-height) + 56px);">
+    <div class="container">
+      <div class="section-header" style="max-width: 760px;">
+        <span class="pill pill--dark" style="width: fit-content;">Documentation · v{QUIZORA_META.version}</span>
+        <h1 class="t-hero">Everything you need to author and present.</h1>
+        <p class="t-lead t-muted">
+          Clear guides covering Studio authoring, Viewer offline sessions, and the <code class="t-mono">.quizx</code> v1.0 specification.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--light">
+    <div class="container">
+      <div class="grid-2">
+        <article class="surface-card surface-card--light">
+          <span class="pill pill--light">01 · Authoring</span>
+          <h2 class="t-h3" style="margin-top: 14px;">Quizora Studio Quick Start</h2>
+          <ol class="t-body t-muted" style="margin-top: 12px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
+            <li>Launch <code class="t-mono">quizora-studio.exe</code> on Windows (no account required).</li>
+            <li>Create a new quiz from the Dashboard or use a saved Template.</li>
+            <li>Add questions across 9+1 types and attach local media assets.</li>
+            <li>Choose one of 5 built-in themes and test in Quiz Preview.</li>
+            <li>Click Export to save a checksum-verified <code class="t-mono">.quizx</code> file.</li>
+          </ol>
+          <div style="margin-top: 18px;">
+            <a href={withBase('studio')} class="btn btn--secondary-light">Studio Overview →</a>
+          </div>
+        </article>
+
+        <article class="surface-card surface-card--light">
+          <span class="pill pill--light">02 · Presentation</span>
+          <h2 class="t-h3" style="margin-top: 14px;">Quizora Viewer Quick Start</h2>
+          <ol class="t-body t-muted" style="margin-top: 12px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
+            <li>Install Quizora 2.0.0 on Windows or extract the Portable ZIP.</li>
+            <li>Double-click any <code class="t-mono">.quizx</code> file or open it from the Viewer Home screen.</li>
+            <li>Present in 16:9 or Fullscreen (<code class="t-mono">F11</code>) with the live 250ms countdown timer.</li>
+            <li>Review instant answer reveal, explanations, and ranked Leaderboard.</li>
+            <li>Inspect past runs in local SQLite Session History.</li>
+          </ol>
+          <div style="margin-top: 18px;">
+            <a href={withBase('viewer')} class="btn btn--secondary-light">Viewer Overview →</a>
+          </div>
+        </article>
+
+        <article class="surface-card surface-card--light">
+          <span class="pill pill--light">03 · Format</span>
+          <h2 class="t-h3" style="margin-top: 14px;">.quizx Specification (v1.0)</h2>
+          <p class="t-body t-muted" style="margin-top: 10px;">
+            Learn how <code class="t-mono">manifest.json</code>, <code class="t-mono">quiz.json</code>, and <code class="t-mono">assets/</code> are structured, versioned, and verified with SHA-256 checksums.
+          </p>
+          <div style="margin-top: 18px;">
+            <a href={withBase('quizx')} class="btn btn--secondary-light">Read .quizx Spec →</a>
+          </div>
+        </article>
+
+        <article class="surface-card surface-card--light">
+          <span class="pill pill--light">04 · Source Docs</span>
+          <h2 class="t-h3" style="margin-top: 14px;">Architecture &amp; Security</h2>
+          <p class="t-body t-muted" style="margin-top: 10px;">
+            Full technical documentation (PRD, Architecture, Data Model, Security, and API/IPC specs) lives in the <code class="t-mono">docs/</code> folder of the Quizora repository.
+          </p>
+          <div style="margin-top: 18px;">
+            <a href={QUIZORA_META.repoUrl} target="_blank" rel="noopener noreferrer" class="btn btn--secondary-light">View on GitHub →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

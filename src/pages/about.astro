@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SignalThread from '../components/SignalThread.astro';
+import { QUIZORA_META } from '../data/quizora';
+import { withBase } from '../utils/paths';
+---
+
+<BaseLayout
+  title="About Quizora — Local-First Educational Technology"
+  description="Quizora's mission and product philosophy: making interactive classroom quizzes reliable, private, and completely offline-ready."
+>
+  <section class="section section--dark" style="padding-top: calc(var(--nav-height) + 56px);">
+    <div class="container" style="max-width: 840px;">
+      <div class="section-header">
+        <span class="pill pill--dark" style="width: fit-content;">Philosophy · {QUIZORA_META.tagline}</span>
+        <h1 class="t-hero">Built for classrooms that can't wait on Wi-Fi.</h1>
+        <p class="t-lead t-muted">
+          Quizora was designed around a simple conviction: teachers and institutions should own their quizzes, media, and classroom results without depending on cloud accounts or always-on internet.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--light">
+    <div class="container" style="max-width: 840px; display: flex; flex-direction: column; gap: 28px;">
+      <SignalThread surface="light" label="Local-First Principles" />
+
+      <div style="display: flex; flex-direction: column; gap: 18px;">
+        <h2 class="t-h2">Why two focused apps instead of one monolith?</h2>
+        <p class="t-body t-muted">
+          Authoring and presenting are different moments. <strong>Quizora Studio</strong> (<code class="t-mono">quizora-studio.exe</code>) gives educators a calm native desktop workspace backed by SQLite to draft questions across 9+1 types, manage Templates, and attach media. <strong>Quizora Viewer</strong> (<code class="t-mono">quizora-viewer.exe</code>) is a dedicated, offline Windows desktop stage built with Rust and Slint so presentations never stall on a browser tab or a dropped connection.
+        </p>
+        <p class="t-body t-muted">
+          Connecting them is <code class="t-mono">.quizx</code> — an open, versioned, checksum-verified ZIP package that carries your quiz and its assets anywhere a USB drive or local folder can go.
+        </p>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px;">
+        <a href={withBase('download')} class="btn btn--primary">Download Quizora</a>
+        <a href={withBase('docs')} class="btn btn--secondary-light">Read Documentation</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

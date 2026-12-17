@@ -1,0 +1,137 @@
+---
+import QuizoraMark from './QuizoraMark.astro';
+import { QUIZORA_META } from '../data/quizora';
+import { withBase } from '../utils/paths';
+---
+
+<footer class="q-footer section--dark">
+  <div class="container">
+    <div class="q-footer__top">
+      <div class="q-footer__brand">
+        <a href={withBase('')} aria-label="Quizora Home">
+          <QuizoraMark size={32} surface="dark" />
+        </a>
+        <p class="t-body t-muted q-footer__desc">
+          Local-first interactive educational quiz ecosystem. Create in Studio, export as <code>.quizx</code>, present offline in Viewer.
+        </p>
+        <p class="t-mono q-footer__version">Version {QUIZORA_META.version} · {QUIZORA_META.tagline}</p>
+      </div>
+
+      <div class="q-footer__cols">
+        <div class="q-footer__col">
+          <h3 class="q-footer__heading">Products</h3>
+          <ul>
+            <li><a href={withBase('studio')}>Quizora Studio</a></li>
+            <li><a href={withBase('viewer')}>Quizora Viewer</a></li>
+            <li><a href={withBase('features')}>Capabilities</a></li>
+            <li><a href={withBase('quizx')}>.quizx Format</a></li>
+          </ul>
+        </div>
+        <div class="q-footer__col">
+          <h3 class="q-footer__heading">Resources</h3>
+          <ul>
+            <li><a href={withBase('download')}>Download Center</a></li>
+            <li><a href={withBase('docs')}>Documentation</a></li>
+            <li><a href={withBase('faq')}>FAQ</a></li>
+            <li><a href={withBase('about')}>About Quizora</a></li>
+          </ul>
+        </div>
+        <div class="q-footer__col">
+          <h3 class="q-footer__heading">Project</h3>
+          <ul>
+            <li><a href={QUIZORA_META.repoUrl} target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
+            <li><a href={QUIZORA_META.releasesUrl} target="_blank" rel="noopener noreferrer">GitHub Releases</a></li>
+            <li><a href={withBase('download')}>Windows x64 Builds</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-footer__bottom">
+      <p>© 2026 Quizora. Local-first educational technology.</p>
+      <p class="t-mono">No accounts · No telemetry · Offline-ready</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .q-footer {
+    border-top: 1px solid var(--q-border-dark);
+    padding-block: clamp(48px, 6vw, 72px) 32px;
+  }
+  .q-footer__top {
+    display: grid;
+    grid-template-columns: 1.2fr 2fr;
+    gap: clamp(32px, 5vw, 64px);
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--q-border-dark);
+  }
+  .q-footer__brand {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .q-footer__desc {
+    font-size: 0.9375rem;
+    max-width: 38ch;
+  }
+  .q-footer__version {
+    font-size: 0.8125rem;
+    color: var(--q-brand-text-dark);
+    margin: 0;
+  }
+  .q-footer__cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .q-footer__heading {
+    margin: 0 0 14px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--q-text-dark-primary);
+  }
+  .q-footer__col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .q-footer__col a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    font-size: 0.9375rem;
+    color: var(--q-text-dark-secondary);
+    transition: color var(--dur-fast) var(--ease-apple);
+  }
+  .q-footer__col a:hover {
+    color: var(--q-text-dark-primary);
+  }
+  .q-footer__bottom {
+    padding-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.875rem;
+    color: var(--q-text-dark-secondary);
+  }
+  .q-footer__bottom p {
+    margin: 0;
+  }
+  @media (max-width: 860px) {
+    .q-footer__top {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .q-footer__cols {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

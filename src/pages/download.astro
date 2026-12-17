@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { QUIZORA_META } from '../data/quizora';
+---
+
+<BaseLayout
+  title="Download Quizora 2.0.0 — Windows x64 Installer & Portable"
+  description="Download Quizora 2.0.0 for Windows 10 (22H2+) and Windows 11 x64: Inno Setup Installer, Portable ZIP, and build-from-source instructions."
+>
+  <section class="section section--dark" style="padding-top: calc(var(--nav-height) + 56px);">
+    <div class="container">
+      <div class="section-header" style="max-width: 780px;">
+        <span class="pill pill--dark" style="width: fit-content;">Official Download Center · v{QUIZORA_META.version}</span>
+        <h1 class="t-hero">Get Quizora 2.0.0 for Windows.</h1>
+        <p class="t-lead t-muted">
+          Native Rust + Slint desktop applications for <strong>{QUIZORA_META.viewerPlatform}</strong>. Both Studio (<code class="t-mono">quizora-studio.exe</code>) and Viewer (<code class="t-mono">quizora-viewer.exe</code>) are included in each release bundle.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <article class="surface-card surface-card--dark" style="display: flex; flex-direction: column; justify-content: space-between; gap: 20px;">
+          <div>
+            <span class="pill pill--dark">{QUIZORA_META.setupArtifact.size} · Recommended</span>
+            <h2 class="t-h3" style="margin-top: 14px;">Windows Installer (Setup)</h2>
+            <p class="t-body t-muted" style="margin-top: 8px;">
+              Inno Setup 6.7.3 per-user installer that installs Studio &amp; Viewer, registers <code class="t-mono">.quizx</code> shell file association, and creates Start Menu shortcuts.
+            </p>
+            <dl style="margin-top: 16px; display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; font-size: 0.875rem;">
+              <dt class="t-muted">Artifact</dt><dd class="t-mono" style="margin: 0;">{QUIZORA_META.setupArtifact.filename}</dd>
+              <dt class="t-muted">Version</dt><dd class="t-mono" style="margin: 0;">{QUIZORA_META.version} ({QUIZORA_META.releaseDate})</dd>
+              <dt class="t-muted">Size</dt><dd class="t-mono" style="margin: 0;">{QUIZORA_META.setupArtifact.size}</dd>
+              <dt class="t-muted">Signing</dt><dd style="margin: 0;">Unsigned (Windows SmartScreen may prompt)</dd>
+            </dl>
+          </div>
+          <a href={QUIZORA_META.releasesUrl} target="_blank" rel="noopener noreferrer" class="btn btn--primary-dark" style="width: 100%;">
+            Check GitHub Releases
+          </a>
+        </article>
+
+        <article class="surface-card surface-card--dark" style="display: flex; flex-direction: column; justify-content: space-between; gap: 20px;">
+          <div>
+            <span class="pill pill--dark">{QUIZORA_META.portableArtifact.size} · USB-Ready</span>
+            <h2 class="t-h3" style="margin-top: 14px;">Portable ZIP Package</h2>
+            <p class="t-body t-muted" style="margin-top: 8px;">
+              Self-contained archive with <code class="t-mono">quizora-studio.exe</code> (12.2 MB), <code class="t-mono">quizora-viewer.exe</code> (11.3 MB), and licenses — extract and run without installation.
+            </p>
+            <dl style="margin-top: 16px; display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; font-size: 0.875rem;">
+              <dt class="t-muted">Artifact</dt><dd class="t-mono" style="margin: 0;">{QUIZORA_META.portableArtifact.filename}</dd>
+              <dt class="t-muted">Version</dt><dd class="t-mono" style="margin: 0;">{QUIZORA_META.version} ({QUIZORA_META.releaseDate})</dd>
+              <dt class="t-muted">Size</dt><dd class="t-mono" style="margin: 0;">{QUIZORA_META.portableArtifact.size}</dd>
+              <dt class="t-muted">Platform</dt><dd style="margin: 0;">{QUIZORA_META.viewerPlatform}</dd>
+            </dl>
+          </div>
+          <a href={QUIZORA_META.releasesUrl} target="_blank" rel="noopener noreferrer" class="btn btn--secondary-dark" style="width: 100%;">
+            Check GitHub Releases
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--light">
+    <div class="container" style="max-width: 860px;">
+      <div class="section-header">
+        <span class="t-eyebrow" style="color: var(--q-brand-text-light);">Build From Source</span>
+        <h2 class="t-h2">Native Rust + Slint workspace.</h2>
+        <p class="t-body t-muted">
+          Note: Published binaries are distributed via GitHub Releases once tagged. You can also build both <code class="t-mono">quizora-studio</code> and <code class="t-mono">quizora-viewer</code> directly from the <code class="t-mono">quizora_master_rebuild</code> branch using Rust.
+        </p>
+      </div>
+      <pre class="t-mono" style="padding: 20px; border-radius: 14px; background: #0F172A; color: #E2E8F0; overflow-x: auto; font-size: 0.875rem; line-height: 1.7;"><code>git clone {QUIZORA_META.repoUrl}.git
+cd Quizora
+git checkout quizora_master_rebuild
+cargo test --workspace
+cargo build --release -p quizora-studio -p quizora-viewer</code></pre>
+    </div>
+  </section>
+</BaseLayout>

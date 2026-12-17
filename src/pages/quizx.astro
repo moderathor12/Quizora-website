@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import QuizxInspector from '../components/islands/QuizxInspector';
+import { QUIZX_SECURITY_LIMITS } from '../data/quizora';
+---
+
+<BaseLayout
+  title=".quizx Format — Portable Quiz Package Specification"
+  description="Understand the .quizx v1.0 ZIP-based quiz package format: manifest.json, quiz.json, local media assets, and strict security validation."
+>
+  <section class="section section--dark" style="padding-top: calc(var(--nav-height) + 56px);">
+    <div class="container">
+      <div class="section-header" style="max-width: 780px;">
+        <span class="pill pill--dark" style="width: fit-content;">Format Specification · v1.0</span>
+        <h1 class="t-hero">One portable archive. Built for offline trust.</h1>
+        <p class="t-lead t-muted">
+          A <code class="t-mono">.quizx</code> file is a standard ZIP archive with UTF-8 JSON metadata, canonical quiz definitions, and bundled media — validated before a single question is shown.
+        </p>
+      </div>
+      <QuizxInspector client:load />
+    </div>
+  </section>
+
+  <section class="section section--light">
+    <div class="container">
+      <div class="section-header">
+        <span class="t-eyebrow" style="color: var(--q-brand-text-light);">Security &amp; Compatibility</span>
+        <h2 class="t-h2">Strict archive validation by default.</h2>
+        <p class="t-lead t-muted">
+          <code class="t-mono">@quizora/quizx-core</code> enforces size, ratio, path, and checksum rules on every package. Path traversal, null bytes, and executable/HTML payloads are rejected.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        {QUIZX_SECURITY_LIMITS.map((item) => (
+          <div class="surface-card surface-card--light">
+            <div class="t-muted" style="font-size: 0.875rem;">{item.label}</div>
+            <div class="t-mono" style="font-size: 1.35rem; font-weight: 700; color: var(--q-brand-text-light); margin-top: 8px;">
+              {item.value}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

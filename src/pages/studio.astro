@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StudioShowcase from '../components/islands/StudioShowcase';
+import { QUIZORA_META } from '../data/quizora';
+import { withBase } from '../utils/paths';
+---
+
+<BaseLayout
+  title="Quizora Studio — Local-First Quiz Authoring"
+  description="Create structured quizzes across 9+1 question types, manage Templates & local media in SQLite, preview 5 themes, and export .quizx packages."
+>
+  <section class="section section--dark" style="padding-top: calc(var(--nav-height) + 56px);">
+    <div class="container">
+      <div class="section-header" style="max-width: 760px;">
+        <span class="pill pill--dark" style="width: fit-content;">Quizora Studio · v{QUIZORA_META.version}</span>
+        <h1 class="t-hero">Author with clarity. Export without lock-in.</h1>
+        <p class="t-lead t-muted">
+          Quizora Studio is a native Windows desktop application ({QUIZORA_META.studioStack}) that stores your quizzes, templates, and media locally — no account or server required.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px;">
+          <a href={withBase('download')} class="btn btn--primary-dark">Download Studio 2.0.0</a>
+          <a href={withBase('quizx')} class="btn btn--secondary-dark">About .quizx Export</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--grouped">
+    <div class="container">
+      <div class="section-header">
+        <span class="t-eyebrow" style="color: var(--q-brand-text-light);">Interactive Workspace</span>
+        <h2 class="t-h2">Explore every Studio view.</h2>
+      </div>
+      <StudioShowcase client:load />
+    </div>
+  </section>
+
+  <section class="section section--light">
+    <div class="container">
+      <div class="grid-3">
+        <article class="surface-card surface-card--light">
+          <h3 class="t-h3">Templates &amp; Undo/Redo</h3>
+          <p class="t-body t-muted" style="margin-top: 8px;">
+            Save reusable structures with Save as Template / Use Template and edit confidently with full Undo/Redo across 9+1 question types.
+          </p>
+        </article>
+        <article class="surface-card surface-card--light">
+          <h3 class="t-h3">Media Library</h3>
+          <p class="t-body t-muted" style="margin-top: 8px;">
+            Attach PNG, JPG, WebP, GIF, MP3, WAV, OGG, MP4, and WebM assets stored locally and bundled into <code class="t-mono">assets/</code> on export.
+          </p>
+        </article>
+        <article class="surface-card surface-card--light">
+          <h3 class="t-h3">5 Built-In Themes</h3>
+          <p class="t-body t-muted" style="margin-top: 8px;">
+            Switch between Classic Blue, Midnight, Minimal Light, Neon, and Classroom with identical rendering in Viewer.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

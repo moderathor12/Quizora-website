@@ -1,0 +1,75 @@
+/*
+ * Quizora Official Website — Design System Tokens
+ * Grounded in Apple HIG contrast & typography principles + Quizora brand identity.
+ */
+
+:root {
+  /* Fonts */
+  --q-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --q-font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Dark Surface Palette */
+  --q-bg-dark: #090D16;
+  --q-bg-dark-elevated: #111827;
+  --q-bg-dark-subtle: #161F30;
+  --q-text-dark-primary: #F8FAFC;
+  --q-text-dark-secondary: #94A3B8;
+  --q-border-dark: rgba(148, 163, 184, 0.18);
+
+  /* Light Surface Palette */
+  --q-bg-light: #FFFFFF;
+  --q-bg-light-grouped: #F5F7FA;
+  --q-bg-light-elevated: #FFFFFF;
+  --q-text-light-primary: #0F172A;
+  --q-text-light-secondary: #475569;
+  --q-border-light: rgba(15, 23, 42, 0.10);
+
+  /* Brand & Semantic Accents (WCAG AA >= 4.5:1 verified pairs) */
+  --q-brand: #2459D6;
+  --q-brand-hover: #1D4ED8;
+  --q-brand-bright: #3B82F6;
+  --q-brand-text-light: #1D4ED8;
+  --q-brand-text-dark: #60A5FA;
+  --q-brand-tint-light: rgba(36, 89, 214, 0.08);
+  --q-brand-tint-dark: rgba(59, 130, 246, 0.14);
+
+  --q-success: #16A34A;
+  --q-success-dark: #22C55E;
+  --q-warning: #D97706;
+  --q-error: #DC2626;
+
+  /* Floating Navigation Material (Liquid Glass-inspired) */
+  --q-glass-light: rgba(255, 255, 255, 0.80);
+  --q-glass-dark: rgba(9, 13, 22, 0.80);
+
+  /* Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 48px;
+  --space-9: 64px;
+  --space-10: 96px;
+  --space-11: 128px;
+
+  /* Concentric Radii */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 160ms;
+  --dur-base: 320ms;
+  --dur-reveal: 550ms;
+
+  /* Layout */
+  --container-max: 1200px;
+  --gutter: clamp(16px, 4vw, 32px);
+  --nav-height: 68px;
+}

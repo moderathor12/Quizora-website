@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ViewerShowcase from '../components/islands/ViewerShowcase';
+import { QUIZORA_META } from '../data/quizora';
+import { withBase } from '../utils/paths';
+---
+
+<BaseLayout
+  title="Quizora Viewer — Offline Windows Quiz Player"
+  description="Present .quizx quizzes completely offline on Windows 10/11 with 16:9 & F11 Fullscreen presentation, 250ms countdown timer, and local SQLite session history."
+>
+  <section class="section section--dark" style="padding-top: calc(var(--nav-height) + 56px);">
+    <div class="container">
+      <div class="section-header" style="max-width: 760px;">
+        <span class="pill pill--dark" style="width: fit-content;">Quizora Viewer · {QUIZORA_META.viewerPlatform}</span>
+        <h1 class="t-hero">Present anywhere. Zero internet required.</h1>
+        <p class="t-lead t-muted">
+          Built with {QUIZORA_META.viewerStack}, Quizora Viewer opens <code class="t-mono">.quizx</code> packages natively on Windows 10 (22H2+) &amp; Windows 11 and keeps every session and leaderboard local.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px;">
+          <a href={withBase('download')} class="btn btn--primary-dark">Get Quizora Viewer</a>
+          <a href={withBase('quizx')} class="btn btn--secondary-dark">How .quizx Works</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark" style="padding-top: 0;">
+    <div class="container">
+      <ViewerShowcase client:load />
+    </div>
+  </section>
+
+  <section class="section section--light">
+    <div class="container">
+      <div class="grid-3">
+        <article class="surface-card surface-card--light">
+          <h3 class="t-h3">Three Game Modes</h3>
+          <p class="t-body t-muted" style="margin-top: 8px;">
+            Run Individual, Team, or Self-paced sessions tailored to classroom projectors or independent practice.
+          </p>
+        </article>
+        <article class="surface-card surface-card--light">
+          <h3 class="t-h3">16:9 &amp; Fullscreen (F11)</h3>
+          <p class="t-body t-muted" style="margin-top: 8px;">
+            Dedicated 16:9 presentation stage with keyboard shortcuts, live 250ms countdown timer, and instant answer reveal.
+          </p>
+        </article>
+        <article class="surface-card surface-card--light">
+          <h3 class="t-h3">SQLite Session History</h3>
+          <p class="t-body t-muted" style="margin-top: 8px;">
+            Every completed session is saved locally in normalized SQLite (WAL mode) alongside ranked Leaderboards.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

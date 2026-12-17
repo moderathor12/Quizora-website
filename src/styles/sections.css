@@ -1,0 +1,172 @@
+/*
+ * Quizora Official Website — Shared Section, Surface & Control Styles
+ */
+
+.section {
+  position: relative;
+  padding-block: clamp(64px, 8vw, 112px);
+}
+
+.section--dark {
+  background-color: var(--q-bg-dark);
+  color: var(--q-text-dark-primary);
+}
+
+.section--dark .t-muted {
+  color: var(--q-text-dark-secondary);
+}
+
+.section--light {
+  background-color: var(--q-bg-light);
+  color: var(--q-text-light-primary);
+}
+
+.section--light .t-muted {
+  color: var(--q-text-light-secondary);
+}
+
+.section--grouped {
+  background-color: var(--q-bg-light-grouped);
+  color: var(--q-text-light-primary);
+}
+
+.section--grouped .t-muted {
+  color: var(--q-text-light-secondary);
+}
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+
+.section-header--center {
+  align-items: center;
+  text-align: center;
+}
+
+/* Buttons (Apple-inspired: prominent fill vs subtle secondary, >=44px touch target) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 11px 22px;
+  border-radius: var(--radius-pill);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-apple),
+    background-color var(--dur-fast) var(--ease-apple),
+    border-color var(--dur-fast) var(--ease-apple),
+    box-shadow var(--dur-fast) var(--ease-apple);
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn--primary {
+  background-color: var(--q-brand);
+  color: #ffffff;
+}
+
+.btn--primary:hover {
+  background-color: var(--q-brand-hover);
+}
+
+.btn--primary-dark {
+  background-color: var(--q-brand-bright);
+  color: #ffffff;
+}
+
+.btn--primary-dark:hover {
+  background-color: #2563EB;
+}
+
+.btn--secondary-dark {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--q-text-dark-primary);
+  border-color: var(--q-border-dark);
+}
+
+.btn--secondary-dark:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.btn--secondary-light {
+  background-color: var(--q-bg-light-grouped);
+  color: var(--q-text-light-primary);
+  border-color: var(--q-border-light);
+}
+
+.btn--secondary-light:hover {
+  background-color: #E2E8F0;
+}
+
+/* Badges & Pills */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.pill--dark {
+  background: var(--q-brand-tint-dark);
+  color: var(--q-brand-text-dark);
+  border: 1px solid rgba(96, 165, 250, 0.25);
+}
+
+.pill--light {
+  background: var(--q-brand-tint-light);
+  color: var(--q-brand-text-light);
+  border: 1px solid rgba(36, 89, 214, 0.18);
+}
+
+/* Cards & Surfaces */
+.surface-card {
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 3vw, 36px);
+  transition: transform var(--dur-base) var(--ease-apple),
+    border-color var(--dur-base) var(--ease-apple);
+}
+
+.surface-card--dark {
+  background: var(--q-bg-dark-elevated);
+  border: 1px solid var(--q-border-dark);
+}
+
+.surface-card--light {
+  background: var(--q-bg-light-elevated);
+  border: 1px solid var(--q-border-light);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.04);
+}
+
+/* Responsive Grids */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 32px);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.5vw, 28px);
+}
+
+@media (max-width: 900px) {
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}

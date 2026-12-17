@@ -1,0 +1,227 @@
+---
+import QuizoraMark from './QuizoraMark.astro';
+import { withBase } from '../utils/paths';
+
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { label: 'Studio', href: withBase('studio') },
+  { label: 'Viewer', href: withBase('viewer') },
+  { label: 'Features', href: withBase('features') },
+  { label: '.quizx', href: withBase('quizx') },
+  { label: 'Docs', href: withBase('docs') },
+];
+---
+
+<header class="q-nav" id="q-navbar" data-scrolled="false">
+  <div class="container q-nav__inner">
+    <a href={withBase('')} class="q-nav__logo" aria-label="Quizora Home">
+      <QuizoraMark size={30} surface="dark" />
+    </a>
+
+    <nav class="q-nav__links" aria-label="Primary">
+      {navLinks.map((item) => {
+        const isActive = currentPath === item.href || currentPath === `${item.href}/`;
+        return (
+          <a
+            href={item.href}
+            class={`q-nav__link ${isActive ? 'is-active' : ''}`}
+            aria-current={isActive ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="q-nav__actions">
+      <a href={withBase('download')} class="btn btn--primary-dark q-nav__cta">Download</a>
+      <button
+        type="button"
+        class="q-nav__toggle"
+        id="q-menu-toggle"
+        aria-expanded="false"
+        aria-controls="q-mobile-drawer"
+        aria-label="Open navigation menu"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="q-drawer" id="q-mobile-drawer" hidden>
+    <nav class="q-drawer__nav" aria-label="Mobile Navigation">
+      <a href={withBase('')} class="q-drawer__link">Home</a>
+      {navLinks.map((item) => (
+        <a href={item.href} class="q-drawer__link">{item.label}</a>
+      ))}
+      <a href={withBase('faq')} class="q-drawer__link">FAQ</a>
+      <a href={withBase('about')} class="q-drawer__link">About</a>
+      <a href={withBase('download')} class="btn btn--primary-dark q-drawer__cta">Download Quizora</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .q-nav {
+    position: fixed;
+    top: 0;
+    inset-inline: 0;
+    z-index: 100;
+    height: var(--nav-height);
+    transition: background-color var(--dur-base) var(--ease-apple),
+      border-color var(--dur-base) var(--ease-apple);
+    border-bottom: 1px solid transparent;
+  }
+
+  .q-nav[data-scrolled='true'] {
+    background-color: var(--q-glass-dark);
+    backdrop-filter: saturate(180%) blur(16px);
+    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    border-bottom-color: var(--q-border-dark);
+  }
+
+  .q-nav__inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .q-nav__logo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .q-nav__links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .q-nav__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 6px 14px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--q-text-dark-secondary);
+    border-radius: var(--radius-pill);
+    transition: color var(--dur-fast) var(--ease-apple),
+      background-color var(--dur-fast) var(--ease-apple);
+  }
+
+  .q-nav__link:hover,
+  .q-nav__link.is-active {
+    color: var(--q-text-dark-primary);
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .q-nav__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .q-nav__cta {
+    min-height: 38px;
+    padding: 8px 18px;
+    font-size: 0.875rem;
+  }
+
+  .q-nav__toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--q-border-dark);
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--q-text-dark-primary);
+    cursor: pointer;
+  }
+
+  .q-drawer {
+    position: fixed;
+    top: var(--nav-height);
+    inset-inline: 0;
+    background: rgba(9, 13, 22, 0.97);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--q-border-dark);
+    padding: var(--space-5) var(--gutter) var(--space-6);
+  }
+
+  .q-drawer__nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .q-drawer__link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    color: var(--q-text-dark-primary);
+    font-size: 1.0625rem;
+    font-weight: 500;
+  }
+
+  .q-drawer__link:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .q-drawer__cta {
+    margin-top: var(--space-3);
+    width: 100%;
+  }
+
+  @media (max-width: 860px) {
+    .q-nav__links,
+    .q-nav__cta {
+      display: none;
+    }
+    .q-nav__toggle {
+      display: inline-flex;
+    }
+  }
+</style>
+
+<script>
+  const nav = document.getElementById('q-navbar');
+  const toggle = document.getElementById('q-menu-toggle');
+  const drawer = document.getElementById('q-mobile-drawer');
+
+  const onScroll = () => {
+    if (!nav) return;
+    nav.setAttribute('data-scrolled', window.scrollY > 16 ? 'true' : 'false');
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  if (toggle && drawer) {
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      toggle.setAttribute('aria-label', expanded ? 'Open navigation menu' : 'Close navigation menu');
+      drawer.hidden = expanded;
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !drawer.hidden) {
+        toggle.setAttribute('aria-expanded', 'false');
+        drawer.hidden = true;
+        toggle.focus();
+      }
+    });
+  }
+</script>
