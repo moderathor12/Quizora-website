@@ -7,9 +7,9 @@ interface Props {
 }
 
 const { size = 32, surface = 'dark', showWordmark = true, productLabel } = Astro.props;
-const markBg = surface === 'dark' ? '#3B82F6' : '#2459D6';
-const textColor = surface === 'dark' ? '#F8FAFC' : '#0F172A';
-const subColor = surface === 'dark' ? '#94A3B8' : '#475569';
+const markBg = '#2459D6';
+const textColor = surface === 'dark' ? '#FFFFFF' : '#080D19';
+const subColor = surface === 'dark' ? '#AAB4C5' : '#475569';
 ---
 
 <span class="q-mark" style={`--q-text:${textColor};--q-sub:${subColor};`}>
@@ -22,13 +22,12 @@ const subColor = surface === 'dark' ? '#94A3B8' : '#475569';
     aria-hidden="true"
   >
     <rect width="36" height="36" rx="9" fill={markBg} />
-    <circle cx="17" cy="17" r="8.5" stroke="#FFFFFF" stroke-width="3" />
-    <path d="M22.5 22.5L28 28" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
-    <path d="M15 13.5L20.5 17L15 20.5V13.5Z" fill="#60A5FA" />
+    <circle cx="17.5" cy="17.5" r="8.5" stroke="#FFFFFF" stroke-width="4.2" />
+    <path d="M18 18H21.2L27.5 24.3L24.3 27.5L18 21.2V18Z" fill="#FFFFFF" />
   </svg>
   {showWordmark && (
     <span class="q-mark__text">
-      <span class="q-mark__name" style={`font-size:${Math.round(size * 0.54)}px;`}>Quizora</span>
+      <span class="q-mark__name" style={`font-size:${Math.round(size * 0.56)}px;`}>Quizora</span>
       {productLabel && (
         <span class="q-mark__sub" style={`font-size:${Math.round(size * 0.34)}px;`}>{productLabel}</span>
       )}
