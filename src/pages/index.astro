@@ -16,64 +16,73 @@ import { withBase } from '../utils/paths';
   title="Quizora — Create. Export. Play. Offline Educational Quiz Ecosystem"
   description="Author interactive quizzes in Quizora Studio, package them into portable .quizx files, and present them completely offline on Windows with Quizora Viewer."
 >
-  <!-- Section 2: Cinematic Hero -->
+  <!-- Section 2: Hero -->
   <section class="section section--dark hero-section">
-    <div class="container">
+    <div class="hero-ambient" aria-hidden="true"></div>
+    <div class="hero-floaters" aria-hidden="true">
+      <span class="hero-chip hero-chip--1 t-mono">9+1 Question Types</span>
+      <span class="hero-chip hero-chip--2 t-mono">.quizx v1.0</span>
+      <span class="hero-chip hero-chip--3 t-mono">100% Offline</span>
+    </div>
+
+    <div class="container" style="position: relative; z-index: 2;">
       <div class="hero-header">
-        <span class="pill pill--dark">Quizora v{QUIZORA_META.version} · {QUIZORA_META.tagline}</span>
-        <h1 class="t-hero hero-title">
-          Turn every question into an experience.
+        <span class="pill pill--orange hero-anim hero-anim--1">
+          Quizora v{QUIZORA_META.version} · {QUIZORA_META.tagline}
+        </span>
+        <h1 class="t-hero hero-title hero-anim hero-anim--2">
+          Turn every question into an <span class="hero-accent">experience</span>.
         </h1>
-        <p class="t-lead t-muted hero-lead">
-          Author rich educational quizzes in <strong>Quizora Studio</strong>, export a self-contained <code class="t-mono">.quizx</code> package, and present completely offline on Windows with <strong>Quizora Viewer</strong>.
+        <p class="t-lead t-muted hero-lead hero-anim hero-anim--3">
+          Author rich educational quizzes in <strong>Quizora Studio</strong>, export a self-contained <code>.quizx</code> package, and present completely offline on Windows with <strong>Quizora Viewer</strong>.
         </p>
-        <div class="hero-actions">
+        <div class="hero-actions hero-anim hero-anim--4">
           <a href={withBase('download')} class="btn btn--primary-dark">Download Quizora</a>
           <a href="#interactive-demo" class="btn btn--secondary-dark">Try Live Quiz Demo</a>
         </div>
       </div>
 
-      <div class="hero-stage-container">
+      <div class="hero-stage-container hero-anim hero-anim--5">
         <HeroStage client:load />
       </div>
     </div>
   </section>
 
   <!-- Section 3: Ecosystem Introduction -->
-  <section class="section section--light" id="ecosystem">
+  <section class="section section--deep" id="ecosystem">
     <div class="container">
       <div class="section-header section-header--center reveal">
-        <span class="t-eyebrow" style="color: var(--q-brand-text-light);">One Coherent Ecosystem</span>
+        <span class="t-eyebrow">One Coherent Ecosystem</span>
         <h2 class="t-h2">Two focused instruments. One portable package.</h2>
         <p class="t-lead t-muted">
           Quizora separates authoring from presentation so teachers can prepare anywhere and classrooms can run reliably without internet.
         </p>
       </div>
 
-      <div class="ecosystem-bridge reveal">
-          <article class="surface-card surface-card--light ecosystem-panel">
-          <span class="pill pill--light">01 · Authoring</span>
+      <div class="ecosystem-bridge reveal-stagger">
+        <article class="surface-card ecosystem-panel">
+          <span class="pill pill--dark">01 · Authoring</span>
           <h3 class="t-h3" style="margin-top: 14px;">Quizora Studio</h3>
           <p class="t-body t-muted" style="margin-top: 8px;">
-            Native Windows desktop studio (<code class="t-mono">quizora-studio.exe</code>) backed by SQLite. Build across 9+1 question types, Templates &amp; Media Library, preview in 5 themes, and export <code class="t-mono">.quizx</code>.
+            Native Windows desktop studio (<code>quizora-studio.exe</code>) backed by SQLite. Build across 9+1 question types, Templates &amp; Media Library, preview in 5 themes, and export <code>.quizx</code>.
           </p>
           <div style="margin-top: 20px;">
-            <a href={withBase('studio')} class="btn btn--secondary-light">Explore Studio →</a>
+            <a href={withBase('studio')} class="btn btn--secondary-dark">Explore Studio →</a>
           </div>
         </article>
 
         <div class="ecosystem-connector">
-          <SignalThread surface="light" label=".quizx v1.0" />
+          <SignalThread label=".quizx v1.0" />
         </div>
 
-        <article class="surface-card surface-card--light ecosystem-panel">
-          <span class="pill pill--light">02 · Presentation</span>
+        <article class="surface-card ecosystem-panel">
+          <span class="pill pill--cyan">02 · Presentation</span>
           <h3 class="t-h3" style="margin-top: 14px;">Quizora Viewer</h3>
           <p class="t-body t-muted" style="margin-top: 8px;">
-            Standalone native Windows desktop player (<code class="t-mono">quizora-viewer.exe</code>) built with Rust and Slint. Opens <code class="t-mono">.quizx</code> natively, runs 16:9 &amp; F11 Fullscreen sessions, and saves results to SQLite.
+            Standalone native Windows desktop player (<code>quizora-viewer.exe</code>) built with Rust and Slint. Opens <code>.quizx</code> natively, runs 16:9 &amp; F11 Fullscreen sessions, and saves results to SQLite.
           </p>
           <div style="margin-top: 20px;">
-            <a href={withBase('viewer')} class="btn btn--secondary-light">Explore Viewer →</a>
+            <a href={withBase('viewer')} class="btn btn--secondary-dark">Explore Viewer →</a>
           </div>
         </article>
       </div>
@@ -81,10 +90,10 @@ import { withBase } from '../utils/paths';
   </section>
 
   <!-- Section 4: Quizora Studio Showcase -->
-  <section class="section section--grouped" id="studio-showcase">
+  <section class="section section--dark" id="studio-showcase">
     <div class="container">
       <div class="section-header reveal">
-        <span class="t-eyebrow" style="color: var(--q-brand-text-light);">Quizora Studio</span>
+        <span class="t-eyebrow t-eyebrow--violet">Quizora Studio</span>
         <h2 class="t-h2">A calm, structured workspace for quiz authors.</h2>
         <p class="t-lead t-muted">
           Explore the implemented views inside Quizora Studio — from your local Dashboard and Media Library to live theme switching.
@@ -97,10 +106,10 @@ import { withBase } from '../utils/paths';
   </section>
 
   <!-- Section 5: Interactive Quiz Demonstration -->
-  <section class="section section--light" id="interactive-demo">
+  <section class="section section--deep" id="interactive-demo">
     <div class="container" style="max-width: 860px;">
       <div class="section-header section-header--center reveal">
-        <span class="t-eyebrow" style="color: var(--q-brand-text-light);">Interactive Demonstration</span>
+        <span class="t-eyebrow t-eyebrow--orange">Interactive Demonstration</span>
         <h2 class="t-h2">Experience how a question feels.</h2>
         <p class="t-lead t-muted">
           Play a short 4-question demonstration directly in your browser — instant feedback, verified answers, and live score tracking with zero backend.
@@ -116,10 +125,10 @@ import { withBase } from '../utils/paths';
   <section class="section section--dark" id="viewer-showcase">
     <div class="container">
       <div class="section-header reveal">
-        <span class="t-eyebrow" style="color: var(--q-brand-text-dark);">Quizora Viewer</span>
+        <span class="t-eyebrow">Quizora Viewer</span>
         <h2 class="t-h2">Built for the classroom stage.</h2>
         <p class="t-lead t-muted">
-          From opening a <code class="t-mono">.quizx</code> file to fullscreen Presentation Mode, countdown timers, and local SQLite leaderboards.
+          From opening a <code>.quizx</code> file to fullscreen Presentation Mode, countdown timers, and local SQLite leaderboards.
         </p>
       </div>
       <div class="reveal">
@@ -131,9 +140,9 @@ import { withBase } from '../utils/paths';
   <!-- Section 7: Interactive Workflow -->
   <section class="section section--dark" id="how-it-works" style="padding-top: 0;">
     <div class="container">
-      <SignalThread surface="dark" label="Create → Export → Open → Present → Results" />
+      <SignalThread label="Create → Export → Open → Present → Results" />
       <div class="section-header reveal" style="margin-top: 40px;">
-        <span class="t-eyebrow" style="color: var(--q-brand-text-dark);">Workflow</span>
+        <span class="t-eyebrow t-eyebrow--violet">Workflow</span>
         <h2 class="t-h2">Five clear stages from idea to classroom results.</h2>
       </div>
       <div class="reveal">
@@ -143,10 +152,10 @@ import { withBase } from '../utils/paths';
   </section>
 
   <!-- Section 8: Question Types -->
-  <section class="section section--grouped" id="question-types">
+  <section class="section section--deep" id="question-types">
     <div class="container">
       <div class="section-header reveal">
-        <span class="t-eyebrow" style="color: var(--q-brand-text-light);">Question Formats</span>
+        <span class="t-eyebrow">Question Formats</span>
         <h2 class="t-h2">9 core question types + legacy compatibility.</h2>
         <p class="t-lead t-muted">
           Select any format below to inspect its schema capabilities and an illustrative example.
@@ -159,30 +168,30 @@ import { withBase } from '../utils/paths';
   </section>
 
   <!-- Section 9: Offline Experience -->
-  <section class="section section--light" id="offline">
+  <section class="section section--dark" id="offline">
     <div class="container">
       <div class="grid-2" style="align-items: center;">
         <div class="reveal" style="display: flex; flex-direction: column; gap: 16px;">
-          <span class="t-eyebrow" style="color: var(--q-brand-text-light);">Offline-First Architecture</span>
+          <span class="t-eyebrow">Offline-First Architecture</span>
           <h2 class="t-h2">Reliable when classroom Wi-Fi isn't.</h2>
           <p class="t-body t-muted">
             Quizora 2.0.0 is intentionally built without cloud accounts, remote databases, or mandatory sign-in. Both Studio and Viewer run as independent native Windows desktop binaries backed by normalized local SQLite (WAL mode).
           </p>
           <p class="t-body t-muted">
-            Transfer any <code class="t-mono">.quizx</code> file via USB drive or local file share, double-click to open, and run your session with every image, audio clip, and video bundled inside.
+            Transfer any <code>.quizx</code> file via USB drive or local file share, double-click to open, and run your session with every image, audio clip, and video bundled inside.
           </p>
           <div style="margin-top: 8px;">
-            <a href={withBase('quizx')} class="btn btn--secondary-light">Inspect .quizx Specification →</a>
+            <a href={withBase('quizx')} class="btn btn--secondary-dark">Inspect .quizx Specification →</a>
           </div>
         </div>
 
-        <div class="surface-card surface-card--light reveal" style="background: var(--q-bg-light-grouped);">
+        <div class="surface-card reveal">
           <h3 class="t-h3" style="margin-bottom: 16px;">.quizx v1.0 Security &amp; Integrity</h3>
           <div style="display: flex; flex-direction: column; gap: 10px;">
             {QUIZX_SECURITY_LIMITS.map((item) => (
-              <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-radius: 10px; background: #FFFFFF; border: 1px solid var(--q-border-light); font-size: 0.9375rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-radius: 10px; background: #10162B; border: 1px solid var(--q-border); font-size: 0.9375rem;">
                 <span class="t-muted">{item.label}</span>
-                <span class="t-mono" style="font-weight: 600; color: var(--q-text-light-primary);">{item.value}</span>
+                <span class="t-mono" style="font-weight: 600; color: var(--q-cyan);">{item.value}</span>
               </div>
             ))}
           </div>
@@ -192,36 +201,36 @@ import { withBase } from '../utils/paths';
   </section>
 
   <!-- Section 10: Performance & Product Craft -->
-  <section class="section section--dark" id="craft">
+  <section class="section section--deep" id="craft">
     <div class="container">
       <div class="section-header section-header--center reveal">
-        <span class="t-eyebrow" style="color: var(--q-brand-text-dark);">Engineering &amp; Craft</span>
+        <span class="t-eyebrow t-eyebrow--violet">Engineering &amp; Craft</span>
         <h2 class="t-h2">Shared core. Deterministic scoring.</h2>
         <p class="t-lead t-muted">
-          Studio and Viewer share canonical Zod schemas, a deterministic state-machine game engine, and five data-driven themes — so what you preview is what your classroom plays.
+          Studio and Viewer share canonical schemas, a deterministic state-machine game engine, and five data-driven themes — so what you preview is what your classroom plays.
         </p>
       </div>
 
-      <div class="grid-3 reveal">
-        <article class="surface-card surface-card--dark">
-          <div class="t-mono" style="font-size: 0.8125rem; color: var(--q-brand-text-dark); margin-bottom: 10px;">quizora-schema</div>
+      <div class="grid-3 reveal-stagger">
+        <article class="surface-card">
+          <div class="t-mono" style="font-size: 0.8125rem; color: var(--q-cyan); margin-bottom: 10px;">quizora-schema</div>
           <h3 class="t-h3">Canonical Validation</h3>
           <p class="t-body t-muted" style="margin-top: 8px;">
-            Every quiz, 9+1 question type, and media reference is validated in Rust while preserving <code class="t-mono">.quizx</code> v1.0 compatibility.
+            Every quiz, 9+1 question type, and media reference is validated in Rust while preserving <code>.quizx</code> v1.0 compatibility.
           </p>
         </article>
-        <article class="surface-card surface-card--dark">
-          <div class="t-mono" style="font-size: 0.8125rem; color: var(--q-brand-text-dark); margin-bottom: 10px;">quizora-quiz-engine</div>
+        <article class="surface-card">
+          <div class="t-mono" style="font-size: 0.8125rem; color: var(--q-violet-text); margin-bottom: 10px;">quizora-quiz-engine</div>
           <h3 class="t-h3">Deterministic Engine</h3>
           <p class="t-body t-muted" style="margin-top: 8px;">
             Consistent state machine, 250ms timer handling, time-bonus scoring, and deterministic leaderboard shared across Studio Preview and Viewer.
           </p>
         </article>
-        <article class="surface-card surface-card--dark">
-          <div class="t-mono" style="font-size: 0.8125rem; color: var(--q-brand-text-dark); margin-bottom: 10px;">Rust + Slint 1.9</div>
+        <article class="surface-card">
+          <div class="t-mono" style="font-size: 0.8125rem; color: var(--q-orange); margin-bottom: 10px;">Rust + Slint 1.9</div>
           <h3 class="t-h3">Native Windows Binaries</h3>
           <p class="t-body t-muted" style="margin-top: 8px;">
-            Lightweight standalone executables (<code class="t-mono">quizora-studio.exe</code> 12.2 MB, <code class="t-mono">quizora-viewer.exe</code> 11.3 MB) with local SQLite persistence.
+            Lightweight standalone executables (<code>quizora-studio.exe</code> 12.2 MB, <code>quizora-viewer.exe</code> 11.3 MB) with local SQLite persistence.
           </p>
         </article>
       </div>
@@ -229,23 +238,23 @@ import { withBase } from '../utils/paths';
   </section>
 
   <!-- Section 11: Download CTA -->
-  <section class="section section--grouped" id="download">
+  <section class="section section--dark" id="download">
     <div class="container">
       <div class="section-header section-header--center reveal">
-        <span class="t-eyebrow" style="color: var(--q-brand-text-light);">Get Quizora v{QUIZORA_META.version}</span>
+        <span class="t-eyebrow t-eyebrow--orange">Get Quizora v{QUIZORA_META.version}</span>
         <h2 class="t-h2">Ready to author and present offline.</h2>
         <p class="t-lead t-muted">
-          Launch Quizora Studio in your browser or get Quizora Viewer for Windows from the official release channel.
+          Get Quizora Studio &amp; Quizora Viewer for Windows 10/11 (x64) or inspect the open source repository.
         </p>
       </div>
 
-      <div class="grid-3 reveal">
-        <article class="surface-card surface-card--light" style="display: flex; flex-direction: column; justify-content: space-between; gap: 20px;">
+      <div class="grid-3 reveal-stagger">
+        <article class="surface-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 20px;">
           <div>
-            <span class="pill pill--light">{QUIZORA_META.setupArtifact.size} · Windows x64</span>
+            <span class="pill pill--orange">{QUIZORA_META.setupArtifact.size} · Windows x64</span>
             <h3 class="t-h3" style="margin-top: 14px;">Windows Installer</h3>
             <p class="t-body t-muted" style="margin-top: 8px;">
-              <code class="t-mono">{QUIZORA_META.setupArtifact.filename}</code> — installs Studio &amp; Viewer with <code class="t-mono">.quizx</code> file association and Start Menu shortcuts.
+              <code>{QUIZORA_META.setupArtifact.filename}</code> — installs Studio &amp; Viewer with <code>.quizx</code> file association and Start Menu shortcuts.
             </p>
           </div>
           <a href={withBase('download')} class="btn btn--primary" style="width: 100%;">
@@ -253,12 +262,12 @@ import { withBase } from '../utils/paths';
           </a>
         </article>
 
-        <article class="surface-card surface-card--light" style="display: flex; flex-direction: column; justify-content: space-between; gap: 20px;">
+        <article class="surface-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 20px;">
           <div>
-            <span class="pill pill--light">{QUIZORA_META.portableArtifact.size} · Portable ZIP</span>
+            <span class="pill pill--cyan">{QUIZORA_META.portableArtifact.size} · Portable ZIP</span>
             <h3 class="t-h3" style="margin-top: 14px;">Portable Package</h3>
             <p class="t-body t-muted" style="margin-top: 8px;">
-              <code class="t-mono">{QUIZORA_META.portableArtifact.filename}</code> — includes <code class="t-mono">quizora-studio.exe</code> and <code class="t-mono">quizora-viewer.exe</code> ready for USB.
+              <code>{QUIZORA_META.portableArtifact.filename}</code> — includes <code>quizora-studio.exe</code> and <code>quizora-viewer.exe</code> ready for USB.
             </p>
           </div>
           <a href={withBase('download')} class="btn btn--primary" style="width: 100%;">
@@ -266,15 +275,15 @@ import { withBase } from '../utils/paths';
           </a>
         </article>
 
-        <article class="surface-card surface-card--light" style="display: flex; flex-direction: column; justify-content: space-between; gap: 20px;">
+        <article class="surface-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 20px;">
           <div>
-            <span class="pill pill--light">Release Channel</span>
+            <span class="pill pill--dark">Release Channel</span>
             <h3 class="t-h3" style="margin-top: 14px;">GitHub Releases &amp; Source</h3>
             <p class="t-body t-muted" style="margin-top: 8px;">
               Inspect release notes, build from the Rust + Slint workspace, or check published release assets.
             </p>
           </div>
-          <a href={QUIZORA_META.releasesUrl} target="_blank" rel="noopener noreferrer" class="btn btn--secondary-light" style="width: 100%;">
+          <a href={QUIZORA_META.releasesUrl} target="_blank" rel="noopener noreferrer" class="btn btn--secondary-dark" style="width: 100%;">
             Open GitHub Releases
           </a>
         </article>
@@ -283,10 +292,10 @@ import { withBase } from '../utils/paths';
   </section>
 
   <!-- Section 12: FAQ -->
-  <section class="section section--light" id="faq">
+  <section class="section section--deep" id="faq">
     <div class="container" style="max-width: 860px;">
       <div class="section-header section-header--center reveal">
-        <span class="t-eyebrow" style="color: var(--q-brand-text-light);">Questions &amp; Answers</span>
+        <span class="t-eyebrow">Questions &amp; Answers</span>
         <h2 class="t-h2">Frequently asked questions.</h2>
       </div>
       <div class="reveal">
@@ -298,10 +307,48 @@ import { withBase } from '../utils/paths';
 
 <style>
   .hero-section {
-    padding-top: calc(var(--nav-height) + clamp(44px, 7vw, 88px));
+    overflow: hidden;
+    padding-top: calc(var(--nav-height) + clamp(44px, 6.5vw, 84px));
     padding-bottom: clamp(56px, 7vw, 96px);
-    background: radial-gradient(1100px 520px at 50% -80px, rgba(36, 89, 214, 0.24), transparent 70%),
-      var(--q-bg-dark);
+  }
+  .hero-ambient {
+    position: absolute;
+    inset: -25% -10% auto -10%;
+    height: 640px;
+    background:
+      radial-gradient(620px 380px at 28% 36%, rgba(120, 101, 247, 0.24), transparent 68%),
+      radial-gradient(560px 340px at 74% 32%, rgba(53, 201, 216, 0.16), transparent 68%);
+    pointer-events: none;
+    animation: heroDrift 14s ease-in-out infinite alternate;
+  }
+  @keyframes heroDrift {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(0, 14px, 0) scale(1.04); }
+  }
+  .hero-floaters {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    max-width: var(--container-max);
+    margin-inline: auto;
+  }
+  .hero-chip {
+    position: absolute;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--q-text-muted);
+    background: rgba(23, 31, 56, 0.72);
+    border: 1px solid rgba(166, 174, 195, 0.18);
+    animation: chipFloat 6s ease-in-out infinite;
+  }
+  .hero-chip--1 { top: 120px; left: 4%; animation-delay: 0s; }
+  .hero-chip--2 { top: 165px; right: 5%; animation-delay: 1.4s; color: var(--q-cyan); }
+  .hero-chip--3 { top: 320px; right: 8%; animation-delay: 2.6s; color: var(--q-orange); }
+  @keyframes chipFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
   }
   .hero-header {
     display: flex;
@@ -312,8 +359,8 @@ import { withBase } from '../utils/paths';
     max-width: 840px;
     margin-inline: auto;
   }
-  .hero-title {
-    color: var(--q-text-dark-primary);
+  .hero-accent {
+    color: var(--q-cyan);
   }
   .hero-lead {
     max-width: 58ch;
@@ -326,7 +373,7 @@ import { withBase } from '../utils/paths';
     margin-top: 6px;
   }
   .hero-stage-container {
-    margin-top: clamp(36px, 5vw, 60px);
+    margin-top: clamp(36px, 5vw, 56px);
   }
   .ecosystem-bridge {
     display: grid;
@@ -337,12 +384,23 @@ import { withBase } from '../utils/paths';
   .ecosystem-connector {
     min-width: 150px;
   }
+  @media (max-width: 1024px) {
+    .hero-floaters {
+      display: none;
+    }
+  }
   @media (max-width: 960px) {
     .ecosystem-bridge {
       grid-template-columns: 1fr;
     }
     .ecosystem-connector {
       min-width: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-ambient,
+    .hero-chip {
+      animation: none;
     }
   }
 </style>

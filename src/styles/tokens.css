@@ -1,46 +1,45 @@
 /*
  * Quizora Official Website — Design System Tokens
- * Grounded in Apple HIG contrast & typography principles + Quizora brand identity.
+ * Midnight (#0B1020) + Elevated (#171F38) + Violet (#7865F7) + Cyan (#35C9D8) + Orange (#FFB86B)
  */
 
 :root {
-  /* Fonts */
+  /* Typography */
   --q-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --q-font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
-  /* Dark Surface Palette */
-  --q-bg-dark: #090D16;
-  --q-bg-dark-elevated: #111827;
-  --q-bg-dark-subtle: #161F30;
-  --q-text-dark-primary: #F8FAFC;
-  --q-text-dark-secondary: #94A3B8;
-  --q-border-dark: rgba(148, 163, 184, 0.18);
+  /* Core Midnight & Elevated Surfaces */
+  --q-bg-midnight: #0B1020;
+  --q-bg-deep: #10162B;
+  --q-bg-elevated: #171F38;
+  --q-bg-elevated-hover: #1D2746;
 
-  /* Light Surface Palette */
-  --q-bg-light: #FFFFFF;
-  --q-bg-light-grouped: #F5F7FA;
-  --q-bg-light-elevated: #FFFFFF;
-  --q-text-light-primary: #0F172A;
-  --q-text-light-secondary: #475569;
-  --q-border-light: rgba(15, 23, 42, 0.10);
+  /* Text Hierarchy (WCAG AA >= 4.5:1 on #0B1020 and #171F38) */
+  --q-text-primary: #F4F5FA;
+  --q-text-muted: #A6AEC3;
+  --q-border: rgba(166, 174, 195, 0.16);
+  --q-border-strong: rgba(166, 174, 195, 0.28);
 
-  /* Brand & Semantic Accents (WCAG AA >= 4.5:1 verified pairs) */
-  --q-brand: #2459D6;
-  --q-brand-hover: #1D4ED8;
-  --q-brand-bright: #3B82F6;
-  --q-brand-text-light: #1D4ED8;
-  --q-brand-text-dark: #60A5FA;
-  --q-brand-tint-light: rgba(36, 89, 214, 0.08);
-  --q-brand-tint-dark: rgba(59, 130, 246, 0.14);
+  /* Brand & Semantic Accents */
+  --q-violet: #7865F7;
+  --q-violet-fill: #5F4CE0; /* >= 5.84:1 with #FFFFFF */
+  --q-violet-fill-hover: #513DD3;
+  --q-violet-text: #9D8CFF; /* >= 6.88:1 on #0B1020 */
+  --q-violet-tint: rgba(120, 101, 247, 0.14);
 
-  --q-success: #16A34A;
-  --q-success-dark: #22C55E;
-  --q-warning: #D97706;
-  --q-error: #DC2626;
+  --q-cyan: #35C9D8;
+  --q-cyan-tint: rgba(53, 201, 216, 0.12);
 
-  /* Floating Navigation Material (Liquid Glass-inspired) */
-  --q-glass-light: rgba(255, 255, 255, 0.80);
-  --q-glass-dark: rgba(9, 13, 22, 0.80);
+  --q-orange: #FFB86B;
+  --q-orange-tint: rgba(255, 184, 107, 0.14);
+
+  --q-success: #22C55E;
+  --q-success-tint: rgba(34, 197, 94, 0.14);
+  --q-error: #F87171;
+  --q-error-tint: rgba(248, 113, 113, 0.14);
+
+  /* Floating Navigation Material */
+  --q-nav-glass: rgba(11, 16, 32, 0.82);
 
   /* Spacing Scale */
   --space-1: 4px;
@@ -53,20 +52,19 @@
   --space-8: 48px;
   --space-9: 64px;
   --space-10: 96px;
-  --space-11: 128px;
 
-  /* Concentric Radii */
+  /* Radii (controlled, refined) */
   --radius-sm: 10px;
   --radius-md: 14px;
-  --radius-lg: 22px;
+  --radius-lg: 18px;
   --radius-pill: 999px;
 
   /* Motion */
   --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur-fast: 160ms;
+  --dur-fast: 170ms;
   --dur-base: 320ms;
-  --dur-reveal: 550ms;
+  --dur-reveal: 560ms;
 
   /* Layout */
   --container-max: 1200px;

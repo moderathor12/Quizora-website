@@ -11,20 +11,20 @@ import { withBase } from '../utils/paths';
   <section class="section section--dark" style="padding-top: calc(var(--nav-height) + 56px);">
     <div class="container">
       <div class="section-header" style="max-width: 760px;">
-        <span class="pill pill--dark" style="width: fit-content;">Documentation · v{QUIZORA_META.version}</span>
-        <h1 class="t-hero">Everything you need to author and present.</h1>
-        <p class="t-lead t-muted">
-          Clear guides covering Studio authoring, Viewer offline sessions, and the <code class="t-mono">.quizx</code> v1.0 specification.
+        <span class="pill pill--dark hero-anim hero-anim--1" style="width: fit-content;">Documentation · v{QUIZORA_META.version}</span>
+        <h1 class="t-hero hero-anim hero-anim--2">Everything you need to author and present.</h1>
+        <p class="t-lead t-muted hero-anim hero-anim--3">
+          Clear guides covering Studio authoring, Viewer offline sessions, and the <code>.quizx</code> v1.0 specification.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="section section--light">
+  <section class="section section--deep">
     <div class="container">
-      <div class="grid-2">
-        <article class="surface-card surface-card--light">
-          <span class="pill pill--light">01 · Authoring</span>
+      <div class="grid-2 reveal-stagger">
+        <article class="surface-card">
+          <span class="pill pill--dark">01 · Authoring</span>
           <h2 class="t-h3" style="margin-top: 14px;">Quizora Studio Quick Start</h2>
           <ol class="t-body t-muted" style="margin-top: 12px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
             <li>Launch <code class="t-mono">quizora-studio.exe</code> on Windows (no account required).</li>
@@ -34,12 +34,12 @@ import { withBase } from '../utils/paths';
             <li>Click Export to save a checksum-verified <code class="t-mono">.quizx</code> file.</li>
           </ol>
           <div style="margin-top: 18px;">
-            <a href={withBase('studio')} class="btn btn--secondary-light">Studio Overview →</a>
+            <a href={withBase('studio')} class="btn btn--secondary-dark">Studio Overview →</a>
           </div>
         </article>
 
-        <article class="surface-card surface-card--light">
-          <span class="pill pill--light">02 · Presentation</span>
+        <article class="surface-card">
+          <span class="pill pill--cyan">02 · Presentation</span>
           <h2 class="t-h3" style="margin-top: 14px;">Quizora Viewer Quick Start</h2>
           <ol class="t-body t-muted" style="margin-top: 12px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
             <li>Install Quizora 2.0.0 on Windows or extract the Portable ZIP.</li>
@@ -49,29 +49,29 @@ import { withBase } from '../utils/paths';
             <li>Inspect past runs in local SQLite Session History.</li>
           </ol>
           <div style="margin-top: 18px;">
-            <a href={withBase('viewer')} class="btn btn--secondary-light">Viewer Overview →</a>
+            <a href={withBase('viewer')} class="btn btn--secondary-dark">Viewer Overview →</a>
           </div>
         </article>
 
-        <article class="surface-card surface-card--light">
-          <span class="pill pill--light">03 · Format</span>
+        <article class="surface-card">
+          <span class="pill pill--orange">03 · Format</span>
           <h2 class="t-h3" style="margin-top: 14px;">.quizx Specification (v1.0)</h2>
           <p class="t-body t-muted" style="margin-top: 10px;">
             Learn how <code class="t-mono">manifest.json</code>, <code class="t-mono">quiz.json</code>, and <code class="t-mono">assets/</code> are structured, versioned, and verified with SHA-256 checksums.
           </p>
           <div style="margin-top: 18px;">
-            <a href={withBase('quizx')} class="btn btn--secondary-light">Read .quizx Spec →</a>
+            <a href={withBase('quizx')} class="btn btn--secondary-dark">Read .quizx Spec →</a>
           </div>
         </article>
 
-        <article class="surface-card surface-card--light">
-          <span class="pill pill--light">04 · Source Docs</span>
+        <article class="surface-card">
+          <span class="pill pill--dark">04 · Source Docs</span>
           <h2 class="t-h3" style="margin-top: 14px;">Architecture &amp; Security</h2>
           <p class="t-body t-muted" style="margin-top: 10px;">
             Full technical documentation (PRD, Architecture, Data Model, Security, and API/IPC specs) lives in the <code class="t-mono">docs/</code> folder of the Quizora repository.
           </p>
           <div style="margin-top: 18px;">
-            <a href={QUIZORA_META.repoUrl} target="_blank" rel="noopener noreferrer" class="btn btn--secondary-light">View on GitHub →</a>
+            <a href={QUIZORA_META.repoUrl} target="_blank" rel="noopener noreferrer" class="btn btn--secondary-dark">View on GitHub →</a>
           </div>
         </article>
       </div>

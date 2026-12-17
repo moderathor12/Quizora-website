@@ -11,31 +11,33 @@ import { QUIZX_SECURITY_LIMITS } from '../data/quizora';
   <section class="section section--dark" style="padding-top: calc(var(--nav-height) + 56px);">
     <div class="container">
       <div class="section-header" style="max-width: 780px;">
-        <span class="pill pill--dark" style="width: fit-content;">Format Specification · v1.0</span>
-        <h1 class="t-hero">One portable archive. Built for offline trust.</h1>
-        <p class="t-lead t-muted">
-          A <code class="t-mono">.quizx</code> file is a standard ZIP archive with UTF-8 JSON metadata, canonical quiz definitions, and bundled media — validated before a single question is shown.
+        <span class="pill pill--cyan hero-anim hero-anim--1" style="width: fit-content;">Format Specification · v1.0</span>
+        <h1 class="t-hero hero-anim hero-anim--2">One portable archive. Built for offline trust.</h1>
+        <p class="t-lead t-muted hero-anim hero-anim--3">
+          A <code>.quizx</code> file is a standard ZIP archive with UTF-8 JSON metadata, canonical quiz definitions, and bundled media — validated before a single question is shown.
         </p>
       </div>
-      <QuizxInspector client:load />
+      <div class="hero-anim hero-anim--4">
+        <QuizxInspector client:load />
+      </div>
     </div>
   </section>
 
-  <section class="section section--light">
+  <section class="section section--deep">
     <div class="container">
-      <div class="section-header">
-        <span class="t-eyebrow" style="color: var(--q-brand-text-light);">Security &amp; Compatibility</span>
+      <div class="section-header reveal">
+        <span class="t-eyebrow">Security &amp; Compatibility</span>
         <h2 class="t-h2">Strict archive validation by default.</h2>
         <p class="t-lead t-muted">
-          <code class="t-mono">@quizora/quizx-core</code> enforces size, ratio, path, and checksum rules on every package. Path traversal, null bytes, and executable/HTML payloads are rejected.
+          <code>quizora-quizx</code> enforces size, ratio, path, and checksum rules on every package. Path traversal, null bytes, and executable/HTML payloads are rejected.
         </p>
       </div>
 
-      <div class="grid-3">
+      <div class="grid-3 reveal-stagger">
         {QUIZX_SECURITY_LIMITS.map((item) => (
-          <div class="surface-card surface-card--light">
+          <div class="surface-card">
             <div class="t-muted" style="font-size: 0.875rem;">{item.label}</div>
-            <div class="t-mono" style="font-size: 1.35rem; font-weight: 700; color: var(--q-brand-text-light); margin-top: 8px;">
+            <div class="t-mono" style="font-size: 1.35rem; font-weight: 700; color: var(--q-cyan); margin-top: 8px;">
               {item.value}
             </div>
           </div>

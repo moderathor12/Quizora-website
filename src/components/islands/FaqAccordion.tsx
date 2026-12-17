@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { FAQ_ITEMS } from '../../data/quizora';
 import './islands.css';
 
@@ -25,11 +25,11 @@ export default function FaqAccordion() {
               <span
                 aria-hidden="true"
                 style={{
-                  fontSize: '1.25rem',
+                  fontSize: '1.35rem',
                   fontWeight: 400,
-                  color: '#475569',
+                  color: isOpen ? '#35C9D8' : '#A6AEC3',
                   transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)',
-                  transition: 'transform 200ms cubic-bezier(0.32, 0.72, 0, 1)',
+                  transition: 'transform 240ms cubic-bezier(0.32, 0.72, 0, 1), color 200ms ease',
                   flexShrink: 0,
                 }}
               >
@@ -40,10 +40,11 @@ export default function FaqAccordion() {
               id={panelId}
               role="region"
               aria-labelledby={triggerId}
-              hidden={!isOpen}
-              className="q-faq-panel"
+              className={`q-faq-collapse ${isOpen ? 'is-open' : ''}`}
             >
-              {item.answer}
+              <div className="q-faq-collapse__inner">
+                <div className="q-faq-panel">{item.answer}</div>
+              </div>
             </div>
           </div>
         );

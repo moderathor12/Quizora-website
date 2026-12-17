@@ -55,6 +55,14 @@ const structuredData = {
     <Footer />
 
     <script>
+      const staggerGroups = document.querySelectorAll('.reveal-stagger');
+      staggerGroups.forEach((group) => {
+        Array.from(group.children).forEach((child, idx) => {
+          child.classList.add('reveal');
+          (child as HTMLElement).style.setProperty('--reveal-delay', `${idx * 75}ms`);
+        });
+      });
+
       const els = document.querySelectorAll('.reveal');
       if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver(
@@ -66,7 +74,7 @@ const structuredData = {
               }
             });
           },
-          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+          { threshold: 0.1, rootMargin: '0px 0px -36px 0px' }
         );
         els.forEach((el) => io.observe(el));
       } else {

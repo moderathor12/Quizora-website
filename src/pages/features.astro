@@ -11,30 +11,32 @@ import { QUIZORA_META } from '../data/quizora';
   <section class="section section--dark" style="padding-top: calc(var(--nav-height) + 56px);">
     <div class="container">
       <div class="section-header" style="max-width: 760px;">
-        <span class="pill pill--dark" style="width: fit-content;">Implemented Capabilities · v{QUIZORA_META.version}</span>
-        <h1 class="t-hero">Every feature built for real classrooms.</h1>
-        <p class="t-lead t-muted">
+        <span class="pill pill--dark hero-anim hero-anim--1" style="width: fit-content;">Implemented Capabilities · v{QUIZORA_META.version}</span>
+        <h1 class="t-hero hero-anim hero-anim--2">Every feature built for real classrooms.</h1>
+        <p class="t-lead t-muted hero-anim hero-anim--3">
           No bloated cloud dashboards. Only verified authoring, packaging, and offline presentation capabilities.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="section section--grouped">
+  <section class="section section--deep">
     <div class="container">
-      <div class="section-header">
-        <span class="t-eyebrow" style="color: var(--q-brand-text-light);">Question Formats</span>
+      <div class="section-header reveal">
+        <span class="t-eyebrow">Question Formats</span>
         <h2 class="t-h2">9 core question types + legacy compatibility.</h2>
       </div>
-      <QuestionTypesExplorer client:load />
+      <div class="reveal">
+        <QuestionTypesExplorer client:load />
+      </div>
     </div>
   </section>
 
-  <section class="section section--light">
+  <section class="section section--dark">
     <div class="container">
-      <div class="grid-2">
-        <article class="surface-card surface-card--light">
-          <span class="pill pill--light">Studio</span>
+      <div class="grid-2 reveal-stagger">
+        <article class="surface-card">
+          <span class="pill pill--dark">Studio</span>
           <h3 class="t-h3" style="margin-top: 14px;">Authoring &amp; Management</h3>
           <ul class="t-body t-muted" style="margin-top: 12px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
             <li>Dashboard, Quiz Library (search, favorites, archive), Multi-panel Editor, Templates, Media Library</li>
@@ -43,12 +45,12 @@ import { QUIZORA_META } from '../data/quizora';
             <li>9+1 question types, Undo/Redo, Inspector, and Quiz Preview</li>
           </ul>
         </article>
-        <article class="surface-card surface-card--light">
-          <span class="pill pill--light">Viewer</span>
+        <article class="surface-card">
+          <span class="pill pill--cyan">Viewer</span>
           <h3 class="t-h3" style="margin-top: 14px;">Offline Presentation</h3>
           <ul class="t-body t-muted" style="margin-top: 12px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
-            <li>Native Windows Rust + Slint desktop app (<code class="t-mono">quizora-viewer.exe</code>) with <code class="t-mono">.quizx</code> file association</li>
-            <li>16:9 presentation stage &amp; Fullscreen (<code class="t-mono">F11</code>) mode</li>
+            <li>Native Windows Rust + Slint desktop app (<code>quizora-viewer.exe</code>) with <code>.quizx</code> file association</li>
+            <li>16:9 presentation stage &amp; Fullscreen (<code>F11</code>) mode</li>
             <li>250ms live countdown timer, deterministic &amp; time-bonus scoring, instant feedback</li>
             <li>Local SQLite Session History, ranked Leaderboard, and Restart</li>
           </ul>

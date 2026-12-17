@@ -12,12 +12,12 @@ import { withBase } from '../utils/paths';
   <section class="section section--dark" style="padding-top: calc(var(--nav-height) + 56px);">
     <div class="container">
       <div class="section-header" style="max-width: 760px;">
-        <span class="pill pill--dark" style="width: fit-content;">Quizora Viewer · {QUIZORA_META.viewerPlatform}</span>
-        <h1 class="t-hero">Present anywhere. Zero internet required.</h1>
-        <p class="t-lead t-muted">
-          Built with {QUIZORA_META.viewerStack}, Quizora Viewer opens <code class="t-mono">.quizx</code> packages natively on Windows 10 (22H2+) &amp; Windows 11 and keeps every session and leaderboard local.
+        <span class="pill pill--cyan hero-anim hero-anim--1" style="width: fit-content;">Quizora Viewer · {QUIZORA_META.viewerPlatform}</span>
+        <h1 class="t-hero hero-anim hero-anim--2">Present anywhere. Zero internet required.</h1>
+        <p class="t-lead t-muted hero-anim hero-anim--3">
+          Built with {QUIZORA_META.viewerStack}, Quizora Viewer opens <code>.quizx</code> packages natively on Windows 10 (22H2+) &amp; Windows 11 and keeps every session and leaderboard local.
         </p>
-        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px;">
+        <div class="hero-anim hero-anim--4" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px;">
           <a href={withBase('download')} class="btn btn--primary-dark">Get Quizora Viewer</a>
           <a href={withBase('quizx')} class="btn btn--secondary-dark">How .quizx Works</a>
         </div>
@@ -31,22 +31,22 @@ import { withBase } from '../utils/paths';
     </div>
   </section>
 
-  <section class="section section--light">
+  <section class="section section--deep">
     <div class="container">
-      <div class="grid-3">
-        <article class="surface-card surface-card--light">
+      <div class="grid-3 reveal-stagger">
+        <article class="surface-card">
           <h3 class="t-h3">Three Game Modes</h3>
           <p class="t-body t-muted" style="margin-top: 8px;">
             Run Individual, Team, or Self-paced sessions tailored to classroom projectors or independent practice.
           </p>
         </article>
-        <article class="surface-card surface-card--light">
+        <article class="surface-card">
           <h3 class="t-h3">16:9 &amp; Fullscreen (F11)</h3>
           <p class="t-body t-muted" style="margin-top: 8px;">
             Dedicated 16:9 presentation stage with keyboard shortcuts, live 250ms countdown timer, and instant answer reveal.
           </p>
         </article>
-        <article class="surface-card surface-card--light">
+        <article class="surface-card">
           <h3 class="t-h3">SQLite Session History</h3>
           <p class="t-body t-muted" style="margin-top: 8px;">
             Every completed session is saved locally in normalized SQLite (WAL mode) alongside ranked Leaderboards.

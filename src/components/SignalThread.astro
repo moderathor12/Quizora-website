@@ -3,16 +3,16 @@ interface Props {
   surface?: 'dark' | 'light';
   label?: string;
 }
-const { surface = 'dark', label } = Astro.props;
+const { label } = Astro.props;
 ---
 
-<div class={`signal-thread signal-thread--${surface}`} aria-hidden="true">
+<div class="signal-thread" aria-hidden="true">
   <span class="signal-thread__line"></span>
   <span class="signal-thread__node">
     <span class="signal-thread__pulse"></span>
   </span>
   {label && <span class="signal-thread__label t-mono">{label}</span>}
-  <span class="signal-thread__line"></span>
+  <span class="signal-thread__line signal-thread__line--cyan"></span>
 </div>
 
 <style>
@@ -26,39 +26,36 @@ const { surface = 'dark', label } = Astro.props;
   .signal-thread__line {
     flex: 1;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.45), transparent);
+    background: linear-gradient(90deg, transparent, rgba(120, 101, 247, 0.55), rgba(53, 201, 216, 0.45));
   }
-  .signal-thread--light .signal-thread__line {
-    background: linear-gradient(90deg, transparent, rgba(36, 89, 214, 0.3), transparent);
+  .signal-thread__line--cyan {
+    background: linear-gradient(90deg, rgba(53, 201, 216, 0.45), rgba(120, 101, 247, 0.55), transparent);
   }
   .signal-thread__node {
     position: relative;
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: var(--q-brand-bright);
-    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.16);
+    background: var(--q-cyan);
+    box-shadow: 0 0 0 4px rgba(53, 201, 216, 0.16);
   }
   .signal-thread__pulse {
     position: absolute;
     inset: -4px;
     border-radius: 50%;
-    border: 1px solid rgba(96, 165, 250, 0.65);
-    animation: qPulse 2.6s var(--ease-apple) infinite;
+    border: 1px solid rgba(120, 101, 247, 0.75);
+    animation: qPulse 2.8s var(--ease-apple) infinite;
   }
   .signal-thread__label {
     font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    color: var(--q-brand-text-dark);
-  }
-  .signal-thread--light .signal-thread__label {
-    color: var(--q-brand-text-light);
+    letter-spacing: 0.05em;
+    color: var(--q-cyan);
   }
   @keyframes qPulse {
     0% { transform: scale(0.9); opacity: 0.9; }
-    70% { transform: scale(1.9); opacity: 0; }
-    100% { transform: scale(1.9); opacity: 0; }
+    70% { transform: scale(1.95); opacity: 0; }
+    100% { transform: scale(1.95); opacity: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
     .signal-thread__pulse { animation: none; opacity: 0.4; }

@@ -79,10 +79,10 @@ const navLinks = [
   }
 
   .q-nav[data-scrolled='true'] {
-    background-color: var(--q-glass-dark);
-    backdrop-filter: saturate(180%) blur(16px);
-    -webkit-backdrop-filter: saturate(180%) blur(16px);
-    border-bottom-color: var(--q-border-dark);
+    background-color: var(--q-nav-glass);
+    backdrop-filter: saturate(170%) blur(14px);
+    -webkit-backdrop-filter: saturate(170%) blur(14px);
+    border-bottom-color: var(--q-border);
   }
 
   .q-nav__inner {
@@ -97,31 +97,52 @@ const navLinks = [
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+    transition: opacity var(--dur-fast) ease;
+  }
+  .q-nav__logo:hover {
+    opacity: 0.9;
   }
 
   .q-nav__links {
     display: flex;
     align-items: center;
-    gap: var(--space-2);
+    gap: 4px;
   }
 
   .q-nav__link {
+    position: relative;
     display: inline-flex;
     align-items: center;
     min-height: 40px;
     padding: 6px 14px;
     font-size: 0.9375rem;
     font-weight: 500;
-    color: var(--q-text-dark-secondary);
+    color: var(--q-text-muted);
     border-radius: var(--radius-pill);
     transition: color var(--dur-fast) var(--ease-apple),
       background-color var(--dur-fast) var(--ease-apple);
   }
 
-  .q-nav__link:hover,
+  .q-nav__link:hover {
+    color: var(--q-text-primary);
+    background-color: rgba(120, 101, 247, 0.12);
+  }
+
   .q-nav__link.is-active {
-    color: var(--q-text-dark-primary);
-    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--q-text-primary);
+    background-color: rgba(120, 101, 247, 0.2);
+  }
+
+  .q-nav__link.is-active::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 4px;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 2px;
+    border-radius: 999px;
+    background: var(--q-cyan);
   }
 
   .q-nav__actions {
@@ -142,21 +163,33 @@ const navLinks = [
     justify-content: center;
     width: 44px;
     height: 44px;
-    border: 1px solid var(--q-border-dark);
+    border: 1px solid var(--q-border);
     border-radius: var(--radius-sm);
-    background: rgba(255, 255, 255, 0.06);
-    color: var(--q-text-dark-primary);
+    background: rgba(23, 31, 56, 0.75);
+    color: var(--q-text-primary);
     cursor: pointer;
+    transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+  }
+
+  .q-nav__toggle:hover {
+    border-color: rgba(120, 101, 247, 0.45);
+    background: var(--q-bg-elevated);
   }
 
   .q-drawer {
     position: fixed;
     top: var(--nav-height);
     inset-inline: 0;
-    background: rgba(9, 13, 22, 0.97);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--q-border-dark);
+    background: rgba(11, 16, 32, 0.97);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--q-border);
     padding: var(--space-5) var(--gutter) var(--space-6);
+    animation: qDrawerIn 220ms var(--ease-out-expo);
+  }
+
+  @keyframes qDrawerIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
   .q-drawer__nav {
@@ -171,13 +204,15 @@ const navLinks = [
     min-height: 44px;
     padding: 10px 14px;
     border-radius: var(--radius-sm);
-    color: var(--q-text-dark-primary);
+    color: var(--q-text-primary);
     font-size: 1.0625rem;
     font-weight: 500;
+    transition: background-color var(--dur-fast) ease, transform var(--dur-fast) ease;
   }
 
   .q-drawer__link:hover {
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(120, 101, 247, 0.14);
+    transform: translateX(4px);
   }
 
   .q-drawer__cta {

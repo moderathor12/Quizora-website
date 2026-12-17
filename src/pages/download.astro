@@ -10,17 +10,17 @@ import { QUIZORA_META } from '../data/quizora';
   <section class="section section--dark" style="padding-top: calc(var(--nav-height) + 56px);">
     <div class="container">
       <div class="section-header" style="max-width: 780px;">
-        <span class="pill pill--dark" style="width: fit-content;">Official Download Center · v{QUIZORA_META.version}</span>
-        <h1 class="t-hero">Get Quizora 2.0.0 for Windows.</h1>
-        <p class="t-lead t-muted">
-          Native Rust + Slint desktop applications for <strong>{QUIZORA_META.viewerPlatform}</strong>. Both Studio (<code class="t-mono">quizora-studio.exe</code>) and Viewer (<code class="t-mono">quizora-viewer.exe</code>) are included in each release bundle.
+        <span class="pill pill--orange hero-anim hero-anim--1" style="width: fit-content;">Official Download Center · v{QUIZORA_META.version}</span>
+        <h1 class="t-hero hero-anim hero-anim--2">Get Quizora 2.0.0 for Windows.</h1>
+        <p class="t-lead t-muted hero-anim hero-anim--3">
+          Native Rust + Slint desktop applications for <strong>{QUIZORA_META.viewerPlatform}</strong>. Both Studio (<code>quizora-studio.exe</code>) and Viewer (<code>quizora-viewer.exe</code>) are included in each release bundle.
         </p>
       </div>
 
-      <div class="grid-2">
-        <article class="surface-card surface-card--dark" style="display: flex; flex-direction: column; justify-content: space-between; gap: 20px;">
+      <div class="grid-2 reveal-stagger">
+        <article class="surface-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 20px;">
           <div>
-            <span class="pill pill--dark">{QUIZORA_META.setupArtifact.size} · Recommended</span>
+            <span class="pill pill--orange">{QUIZORA_META.setupArtifact.size} · Recommended</span>
             <h2 class="t-h3" style="margin-top: 14px;">Windows Installer (Setup)</h2>
             <p class="t-body t-muted" style="margin-top: 8px;">
               Inno Setup 6.7.3 per-user installer that installs Studio &amp; Viewer, registers <code class="t-mono">.quizx</code> shell file association, and creates Start Menu shortcuts.
@@ -37,9 +37,9 @@ import { QUIZORA_META } from '../data/quizora';
           </a>
         </article>
 
-        <article class="surface-card surface-card--dark" style="display: flex; flex-direction: column; justify-content: space-between; gap: 20px;">
+        <article class="surface-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 20px;">
           <div>
-            <span class="pill pill--dark">{QUIZORA_META.portableArtifact.size} · USB-Ready</span>
+            <span class="pill pill--cyan">{QUIZORA_META.portableArtifact.size} · USB-Ready</span>
             <h2 class="t-h3" style="margin-top: 14px;">Portable ZIP Package</h2>
             <p class="t-body t-muted" style="margin-top: 8px;">
               Self-contained archive with <code class="t-mono">quizora-studio.exe</code> (12.2 MB), <code class="t-mono">quizora-viewer.exe</code> (11.3 MB), and licenses — extract and run without installation.
@@ -59,16 +59,16 @@ import { QUIZORA_META } from '../data/quizora';
     </div>
   </section>
 
-  <section class="section section--light">
+  <section class="section section--deep">
     <div class="container" style="max-width: 860px;">
-      <div class="section-header">
-        <span class="t-eyebrow" style="color: var(--q-brand-text-light);">Build From Source</span>
+      <div class="section-header reveal">
+        <span class="t-eyebrow">Build From Source</span>
         <h2 class="t-h2">Native Rust + Slint workspace.</h2>
         <p class="t-body t-muted">
-          Note: Published binaries are distributed via GitHub Releases once tagged. You can also build both <code class="t-mono">quizora-studio</code> and <code class="t-mono">quizora-viewer</code> directly from the <code class="t-mono">quizora_master_rebuild</code> branch using Rust.
+          Note: Published binaries are distributed via GitHub Releases once tagged. You can also build both <code>quizora-studio</code> and <code>quizora-viewer</code> directly from the <code>quizora_master_rebuild</code> branch using Rust.
         </p>
       </div>
-      <pre class="t-mono" style="padding: 20px; border-radius: 14px; background: #0F172A; color: #E2E8F0; overflow-x: auto; font-size: 0.875rem; line-height: 1.7;"><code>git clone {QUIZORA_META.repoUrl}.git
+      <pre class="t-mono reveal" style="padding: 20px; border-radius: 14px; background: #0B1020; border: 1px solid var(--q-border); color: #F4F5FA; overflow-x: auto; font-size: 0.875rem; line-height: 1.7;"><code>git clone {QUIZORA_META.repoUrl}.git
 cd Quizora
 git checkout quizora_master_rebuild
 cargo test --workspace

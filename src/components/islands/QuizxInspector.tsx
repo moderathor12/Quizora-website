@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import './islands.css';
 
 const FILES = [
@@ -10,7 +11,7 @@ const FILES = [
   "formatVersion": "1.0",
   "packageId": "a1b2c3d4-...",
   "title": "Biology — Cell Structure",
-  "engineVersion": "1.0.0",
+  "engineVersion": "2.0.0",
   "minimumViewerVersion": "1.0.0",
   "contentFile": "quiz.json",
   "checksum": "sha256-hex...",
@@ -20,7 +21,7 @@ const FILES = [
   },
   {
     path: 'quiz.json',
-    desc: 'Canonical Zod-validated quiz payload containing theme, gameplay settings, questions (6 types), and media references.',
+    desc: 'Canonical schema-validated quiz payload containing theme, gameplay settings, questions (9+1 types), and media references.',
     code: `{
   "title": "Biology — Cell Structure",
   "theme": "classroom",
@@ -38,9 +39,9 @@ const FILES = [
     path: 'assets/',
     desc: 'Relative forward-slash media directories: assets/images/, assets/audio/, and assets/videos/. Executable/HTML payloads are strictly rejected.',
     code: `assets/
-├── images/   # PNG, JPEG, WebP
-├── audio/    # Local audio prompts
-└── videos/   # Bundled video clips`,
+├── images/   # PNG, JPG, WebP, GIF
+├── audio/    # MP3, WAV, OGG
+└── videos/   # MP4, WebM`,
   },
 ];
 
@@ -71,36 +72,44 @@ export default function QuizxInspector() {
                   textAlign: 'left',
                   padding: '12px 14px',
                   borderRadius: 10,
-                  border: `1px solid ${selected === idx ? '#3B82F6' : 'rgba(148,163,184,0.18)'}`,
-                  background: selected === idx ? 'rgba(59,130,246,0.16)' : 'rgba(255,255,255,0.03)',
-                  color: '#F8FAFC',
+                  border: `1px solid ${selected === idx ? '#7865F7' : 'rgba(166,174,195,0.16)'}`,
+                  background: selected === idx ? 'rgba(120,101,247,0.18)' : '#10162B',
+                  color: '#F4F5FA',
                   cursor: 'pointer',
+                  transition: 'border-color 160ms ease, background-color 160ms ease',
                 }}
               >
                 <div className="t-mono" style={{ fontSize: '0.875rem', fontWeight: 600 }}>{f.path}</div>
               </button>
             ))}
-            <p style={{ margin: '8px 0 0', fontSize: '0.875rem', color: '#94A3B8', lineHeight: 1.55 }}>
+            <p style={{ margin: '8px 0 0', fontSize: '0.875rem', color: '#A6AEC3', lineHeight: 1.55 }}>
               {current.desc}
             </p>
           </div>
 
-          <pre
-            className="t-mono"
-            style={{
-              margin: 0,
-              padding: 16,
-              borderRadius: 12,
-              background: '#090D16',
-              border: '1px solid rgba(148,163,184,0.16)',
-              color: '#E2E8F0',
-              fontSize: '0.8125rem',
-              lineHeight: 1.6,
-              overflowX: 'auto',
-            }}
-          >
-            <code>{current.code}</code>
-          </pre>
+          <AnimatePresence mode="wait">
+            <motion.pre
+              key={current.path}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.18 }}
+              className="t-mono"
+              style={{
+                margin: 0,
+                padding: 16,
+                borderRadius: 12,
+                background: '#0B1020',
+                border: '1px solid rgba(166,174,195,0.16)',
+                color: '#F4F5FA',
+                fontSize: '0.8125rem',
+                lineHeight: 1.6,
+                overflowX: 'auto',
+              }}
+            >
+              <code>{current.code}</code>
+            </motion.pre>
+          </AnimatePresence>
         </div>
       </div>
     </div>

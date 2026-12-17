@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { withBase } from '../../utils/paths';
 import './islands.css';
@@ -37,7 +37,7 @@ const DEMO_QUESTIONS: DemoQuestion[] = [
   {
     id: 'q3',
     typeLabel: 'Multiple Choice',
-    prompt: 'Which three game modes are built into Quizora Viewer?',
+    prompt: 'Which three game modes are supported in the Quizora engine?',
     options: [
       'Solo, Ranked, and Tournament',
       'Individual, Team, and Self-paced',
@@ -45,7 +45,7 @@ const DEMO_QUESTIONS: DemoQuestion[] = [
       'Practice, Paid, and Pro',
     ],
     correctIndex: 1,
-    explanation: 'Quizora Viewer supports Individual, Team, and Self-paced modes with fullscreen Presentation Mode.',
+    explanation: 'Quizora supports Individual, Team, and Self-paced modes with fullscreen Presentation Mode.',
   },
   {
     id: 'q4',
@@ -96,13 +96,20 @@ export default function InteractiveQuizDemo() {
 
   return (
     <div className="q-quiz-card" aria-live="polite">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14, gap: 12 }}>
-        <span className="pill pill--light">
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14, gap: 12, flexWrap: 'wrap' }}>
+        <span className="pill pill--cyan">
           {finished ? 'Session Complete' : `Question ${index + 1} of ${DEMO_QUESTIONS.length} · ${q.typeLabel}`}
         </span>
-        <span className="t-mono" style={{ fontSize: '0.875rem', fontWeight: 600, color: '#475569' }}>
+        <motion.span
+          key={score}
+          initial={{ scale: 1.18, color: '#FFB86B' }}
+          animate={{ scale: 1, color: '#FFB86B' }}
+          transition={{ duration: 0.28 }}
+          className="t-mono"
+          style={{ fontSize: '0.9rem', fontWeight: 700 }}
+        >
           Score: {score}/{DEMO_QUESTIONS.length}
-        </span>
+        </motion.span>
       </div>
 
       <div
@@ -111,15 +118,15 @@ export default function InteractiveQuizDemo() {
         aria-valuemin={0}
         aria-valuemax={100}
         aria-label="Quiz progress"
-        style={{ height: 6, borderRadius: 999, background: '#E2E8F0', overflow: 'hidden', marginBottom: 24 }}
+        style={{ height: 7, borderRadius: 999, background: 'rgba(166, 174, 195, 0.16)', overflow: 'hidden', marginBottom: 24 }}
       >
         <div
           style={{
             height: '100%',
             width: `${progress}%`,
-            background: '#2459D6',
+            background: 'linear-gradient(90deg, #7865F7, #35C9D8)',
             borderRadius: 999,
-            transition: 'width 320ms cubic-bezier(0.32, 0.72, 0, 1)',
+            transition: 'width 360ms cubic-bezier(0.32, 0.72, 0, 1)',
           }}
         />
       </div>
@@ -128,13 +135,13 @@ export default function InteractiveQuizDemo() {
         {!finished ? (
           <motion.div
             key={q.id}
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25, ease: [0.32, 0.72, 0, 1] }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.24, ease: [0.32, 0.72, 0, 1] }}
             style={{ display: 'flex', flexDirection: 'column', gap: 18 }}
           >
-            <h3 className="t-h3" style={{ color: '#0F172A', fontSize: 'clamp(1.15rem, 2vw, 1.45rem)' }}>
+            <h3 className="t-h3" style={{ fontSize: 'clamp(1.15rem, 2vw, 1.45rem)' }}>
               {q.prompt}
             </h3>
 
@@ -160,10 +167,10 @@ export default function InteractiveQuizDemo() {
                   >
                     <span>{opt}</span>
                     {submitted && isCorrect && (
-                      <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: '#16A34A' }}>Correct</span>
+                      <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: '#22C55E' }}>Correct</span>
                     )}
                     {submitted && isPicked && !isCorrect && (
-                      <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: '#DC2626' }}>Incorrect</span>
+                      <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: '#F87171' }}>Incorrect</span>
                     )}
                   </button>
                 );
@@ -171,12 +178,15 @@ export default function InteractiveQuizDemo() {
             </div>
 
             {submitted && (
-              <div
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.22 }}
                 style={{
                   padding: '14px 16px',
                   borderRadius: 12,
-                  background: selected === q.correctIndex ? 'rgba(22, 163, 74, 0.08)' : 'rgba(36, 89, 214, 0.07)',
-                  border: `1px solid ${selected === q.correctIndex ? 'rgba(22, 163, 74, 0.25)' : 'rgba(36, 89, 214, 0.2)'}`,
+                  background: selected === q.correctIndex ? 'rgba(34, 197, 94, 0.1)' : 'rgba(120, 101, 247, 0.12)',
+                  border: `1px solid ${selected === q.correctIndex ? 'rgba(34, 197, 94, 0.35)' : 'rgba(120, 101, 247, 0.35)'}`,
                   display: 'flex',
                   flexWrap: 'wrap',
                   alignItems: 'center',
@@ -184,13 +194,13 @@ export default function InteractiveQuizDemo() {
                   gap: 14,
                 }}
               >
-                <p style={{ margin: 0, fontSize: '0.9375rem', color: '#1E293B', maxWidth: '58ch' }}>
+                <p style={{ margin: 0, fontSize: '0.9375rem', color: '#F4F5FA', maxWidth: '58ch' }}>
                   {q.explanation}
                 </p>
                 <button type="button" onClick={handleNext} className="btn btn--primary">
                   {index + 1 < DEMO_QUESTIONS.length ? 'Next Question' : 'View Results'}
                 </button>
-              </div>
+              </motion.div>
             )}
           </motion.div>
         ) : (
@@ -201,19 +211,19 @@ export default function InteractiveQuizDemo() {
             transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
             style={{ display: 'flex', flexDirection: 'column', gap: 16, alignItems: 'flex-start' }}
           >
-            <h3 className="t-h2" style={{ color: '#0F172A' }}>
+            <h3 className="t-h2">
               You scored {score} out of {DEMO_QUESTIONS.length}.
             </h3>
-            <p className="t-body" style={{ color: '#475569' }}>
+            <p className="t-body t-muted">
               {score === DEMO_QUESTIONS.length
                 ? 'Perfect score. You know how Quizora Studio, .quizx, and Quizora Viewer work together offline.'
-                : 'Every answer included instant feedback — just like Quizora Viewer in Individual, Team, or Self-paced mode.'}
+                : 'Every answer included instant feedback — just like Quizora Viewer in fullscreen Presentation Mode.'}
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 4 }}>
               <button type="button" onClick={handleRestart} className="btn btn--primary">
                 Try Again
               </button>
-              <a href={withBase('viewer')} className="btn btn--secondary-light">
+              <a href={withBase('viewer')} className="btn btn--secondary-dark">
                 Explore Quizora Viewer
               </a>
             </div>

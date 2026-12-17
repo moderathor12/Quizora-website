@@ -12,12 +12,12 @@ import { withBase } from '../utils/paths';
   <section class="section section--dark" style="padding-top: calc(var(--nav-height) + 56px);">
     <div class="container">
       <div class="section-header" style="max-width: 760px;">
-        <span class="pill pill--dark" style="width: fit-content;">Quizora Studio · v{QUIZORA_META.version}</span>
-        <h1 class="t-hero">Author with clarity. Export without lock-in.</h1>
-        <p class="t-lead t-muted">
+        <span class="pill pill--dark hero-anim hero-anim--1" style="width: fit-content;">Quizora Studio · v{QUIZORA_META.version}</span>
+        <h1 class="t-hero hero-anim hero-anim--2">Author with clarity. Export without lock-in.</h1>
+        <p class="t-lead t-muted hero-anim hero-anim--3">
           Quizora Studio is a native Windows desktop application ({QUIZORA_META.studioStack}) that stores your quizzes, templates, and media locally — no account or server required.
         </p>
-        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px;">
+        <div class="hero-anim hero-anim--4" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px;">
           <a href={withBase('download')} class="btn btn--primary-dark">Download Studio 2.0.0</a>
           <a href={withBase('quizx')} class="btn btn--secondary-dark">About .quizx Export</a>
         </div>
@@ -25,32 +25,34 @@ import { withBase } from '../utils/paths';
     </div>
   </section>
 
-  <section class="section section--grouped">
+  <section class="section section--deep">
     <div class="container">
-      <div class="section-header">
-        <span class="t-eyebrow" style="color: var(--q-brand-text-light);">Interactive Workspace</span>
+      <div class="section-header reveal">
+        <span class="t-eyebrow t-eyebrow--violet">Interactive Workspace</span>
         <h2 class="t-h2">Explore every Studio view.</h2>
       </div>
-      <StudioShowcase client:load />
+      <div class="reveal">
+        <StudioShowcase client:load />
+      </div>
     </div>
   </section>
 
-  <section class="section section--light">
+  <section class="section section--dark">
     <div class="container">
-      <div class="grid-3">
-        <article class="surface-card surface-card--light">
+      <div class="grid-3 reveal-stagger">
+        <article class="surface-card">
           <h3 class="t-h3">Templates &amp; Undo/Redo</h3>
           <p class="t-body t-muted" style="margin-top: 8px;">
             Save reusable structures with Save as Template / Use Template and edit confidently with full Undo/Redo across 9+1 question types.
           </p>
         </article>
-        <article class="surface-card surface-card--light">
+        <article class="surface-card">
           <h3 class="t-h3">Media Library</h3>
           <p class="t-body t-muted" style="margin-top: 8px;">
-            Attach PNG, JPG, WebP, GIF, MP3, WAV, OGG, MP4, and WebM assets stored locally and bundled into <code class="t-mono">assets/</code> on export.
+            Attach PNG, JPG, WebP, GIF, MP3, WAV, OGG, MP4, and WebM assets stored locally and bundled into <code>assets/</code> on export.
           </p>
         </article>
-        <article class="surface-card surface-card--light">
+        <article class="surface-card">
           <h3 class="t-h3">5 Built-In Themes</h3>
           <p class="t-body t-muted" style="margin-top: 8px;">
             Switch between Classic Blue, Midnight, Minimal Light, Neon, and Classroom with identical rendering in Viewer.

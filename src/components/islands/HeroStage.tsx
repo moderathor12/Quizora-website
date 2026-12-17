@@ -71,7 +71,7 @@ export default function HeroStage() {
               </div>
               <div className="q-studio-card">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-                  <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#60A5FA', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#35C9D8', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                     Question {activeQ + 1} of 2 · Multiple Choice
                   </span>
                   <button
@@ -82,9 +82,9 @@ export default function HeroStage() {
                       setPicked(HERO_QUESTIONS[next].correct);
                     }}
                     style={{
-                      background: 'rgba(59,130,246,0.16)',
-                      color: '#93C5FD',
-                      border: '1px solid rgba(96,165,250,0.3)',
+                      background: 'rgba(120, 101, 247, 0.2)',
+                      color: '#F4F5FA',
+                      border: '1px solid rgba(120, 101, 247, 0.45)',
                       borderRadius: 999,
                       padding: '4px 10px',
                       fontSize: '0.75rem',
@@ -129,9 +129,9 @@ export default function HeroStage() {
           </div>
           <div className="q-window__body" style={{ justifyContent: 'space-between' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: '#94A3B8' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: '#A6AEC3' }}>
                 <span>Theme: Classic Blue</span>
-                <span className="t-mono">00:24 · 1,000 pts</span>
+                <span className="t-mono" style={{ color: '#FFB86B' }}>00:24 · 1,000 pts</span>
               </div>
               <div className="q-viewer-timer" aria-hidden="true">
                 <div className="q-viewer-timer__fill" style={{ width: picked === q.correct ? '82%' : '54%' }} />
@@ -157,7 +157,7 @@ export default function HeroStage() {
               })}
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.75rem', color: '#94A3B8', borderTop: '1px solid rgba(148,163,184,0.14)', paddingTop: 10 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.75rem', color: '#A6AEC3', borderTop: '1px solid rgba(166,174,195,0.14)', paddingTop: 10 }}>
               <span>
                 {picked === q.correct
                   ? 'Verified locally · +1,000 pts'
@@ -165,7 +165,7 @@ export default function HeroStage() {
                   ? 'Try selecting the verified answer'
                   : 'Click an option to preview feedback'}
               </span>
-              <span className="t-mono">SQLite Ready</span>
+              <span className="t-mono" style={{ color: '#35C9D8' }}>SQLite Ready</span>
             </div>
           </div>
         </div>
