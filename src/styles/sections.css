@@ -1,5 +1,5 @@
 /*
- * Quizora Official Website — Section Rhythm, Cards, Buttons & Pills
+ * Quizora Official Website — Section Rhythm, Surfaces & Controls
  */
 
 .section {
@@ -8,26 +8,27 @@
 }
 
 .section--dark {
-  background-color: var(--q-bg-midnight);
+  background-color: var(--q-bg-main);
   color: var(--q-text-primary);
 }
 
 .section--deep,
-.section--grouped {
-  background-color: var(--q-bg-deep);
+.section--grouped,
+.section--secondary {
+  background-color: var(--q-bg-secondary);
   color: var(--q-text-primary);
-  border-block: 1px solid rgba(166, 174, 195, 0.08);
+  border-block: 1px solid var(--q-border);
 }
 
-.section--light {
-  background-color: var(--q-bg-midnight);
+.section--black {
+  background-color: var(--q-black);
   color: var(--q-text-primary);
 }
 
 .section-header {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-3);
   margin-bottom: clamp(32px, 4.5vw, 52px);
 }
 
@@ -36,7 +37,7 @@
   text-align: center;
 }
 
-/* Buttons */
+/* Buttons: Crisp White Primary CTA + Subtle Elevated Secondary CTA */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -53,8 +54,7 @@
   white-space: nowrap;
   transition: transform var(--dur-fast) var(--ease-apple),
     background-color var(--dur-fast) var(--ease-apple),
-    border-color var(--dur-fast) var(--ease-apple),
-    box-shadow var(--dur-fast) var(--ease-apple);
+    border-color var(--dur-fast) var(--ease-apple);
 }
 
 .btn:hover {
@@ -62,84 +62,70 @@
 }
 
 .btn:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
 .btn--primary,
 .btn--primary-dark {
-  background-color: var(--q-violet-fill);
-  color: #ffffff;
-  box-shadow: 0 6px 20px rgba(95, 76, 224, 0.28);
+  background-color: #FFFFFF;
+  color: #080D19;
 }
 
 .btn--primary:hover,
 .btn--primary-dark:hover {
-  background-color: var(--q-violet-fill-hover);
-  box-shadow: 0 10px 26px rgba(120, 101, 247, 0.36);
+  background-color: #E8ECF4;
 }
 
 .btn--secondary-dark,
 .btn--secondary-light {
-  background-color: rgba(23, 31, 56, 0.85);
+  background-color: var(--q-bg-elevated);
   color: var(--q-text-primary);
-  border-color: var(--q-border-strong);
+  border-color: var(--q-border);
 }
 
 .btn--secondary-dark:hover,
 .btn--secondary-light:hover {
   background-color: var(--q-bg-elevated-hover);
-  border-color: rgba(53, 201, 216, 0.45);
+  border-color: var(--q-border-strong);
 }
 
-/* Badges & Pills */
+/* Pills */
 .pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 14px;
+  padding: 5px 13px;
   border-radius: var(--radius-pill);
   font-size: 0.8125rem;
   font-weight: 600;
+  background: var(--q-bg-elevated);
+  color: var(--q-text-secondary);
+  border: 1px solid var(--q-border);
 }
 
-.pill--dark,
-.pill--light {
-  background: var(--q-violet-tint);
-  color: var(--q-violet-text);
-  border: 1px solid rgba(120, 101, 247, 0.32);
+.pill--accent {
+  background: var(--q-blue-tint);
+  color: var(--q-blue-text);
+  border-color: rgba(37, 99, 235, 0.35);
 }
 
-.pill--cyan {
-  background: var(--q-cyan-tint);
-  color: var(--q-cyan);
-  border: 1px solid rgba(53, 201, 216, 0.32);
-}
-
-.pill--orange {
-  background: var(--q-orange-tint);
-  color: var(--q-orange);
-  border: 1px solid rgba(255, 184, 107, 0.32);
-}
-
-/* Elevated Cards with Hover Lift & Controlled Glow */
+/* Elevated Cards */
 .surface-card {
   border-radius: var(--radius-lg);
   padding: clamp(22px, 3vw, 32px);
   background: var(--q-bg-elevated);
   border: 1px solid var(--q-border);
-  box-shadow: 0 8px 28px rgba(4, 8, 20, 0.28);
   transition: transform var(--dur-base) var(--ease-apple),
     border-color var(--dur-base) var(--ease-apple),
-    box-shadow var(--dur-base) var(--ease-apple);
+    background-color var(--dur-base) var(--ease-apple);
 }
 
 .surface-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(120, 101, 247, 0.42);
-  box-shadow: 0 14px 36px rgba(4, 8, 20, 0.42), 0 0 0 1px rgba(120, 101, 247, 0.14);
+  transform: translateY(-2px);
+  border-color: var(--q-border-strong);
 }
 
-/* Responsive Grids */
+/* Grids */
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -16,44 +16,44 @@ const DEMO_QUESTIONS: DemoQuestion[] = [
   {
     id: 'q1',
     typeLabel: 'Multiple Choice',
-    prompt: 'How do quizzes created in Quizora Studio reach Quizora Viewer?',
+    prompt: 'How do quizzes created in Quizora Studio open in Quizora Viewer?',
     options: [
-      'Via a portable .quizx archive',
-      'Through a mandatory cloud subscription',
-      'By emailing raw HTML files',
-      'Only over a live Wi-Fi server',
+      'As a portable .quizx quiz file',
+      'Through a paid cloud account',
+      'Only with live classroom Wi-Fi',
+      'By converting to a PDF',
     ],
     correctIndex: 0,
-    explanation: 'Studio exports a self-contained .quizx ZIP package with manifest.json, quiz.json, and local media.',
+    explanation: 'Quizora Studio saves your quiz and media into a single .quizx file that opens directly in Quizora Viewer.',
   },
   {
     id: 'q2',
     typeLabel: 'True / False',
-    prompt: 'Quizora Viewer requires an account and internet connection to run a quiz.',
+    prompt: 'Quizora Viewer needs an internet connection to present a quiz in class.',
     options: ['True', 'False'],
     correctIndex: 1,
-    explanation: 'False. Quizora Viewer is a standalone native Windows desktop app (Rust + Slint + SQLite) built to run 100% offline.',
+    explanation: 'False. Quizora Viewer works completely offline on Windows—no Wi-Fi or account required.',
   },
   {
     id: 'q3',
     typeLabel: 'Multiple Choice',
-    prompt: 'Which three game modes are supported in the Quizora engine?',
+    prompt: 'What can you include inside a Quizora quiz?',
     options: [
-      'Solo, Ranked, and Tournament',
-      'Individual, Team, and Self-paced',
-      'Broadcast, Stream, and Cloud',
-      'Practice, Paid, and Pro',
+      'Only plain text questions',
+      'Questions, images, audio, and video',
+      'Only True/False questions',
+      'External web links only',
     ],
     correctIndex: 1,
-    explanation: 'Quizora supports Individual, Team, and Self-paced modes with fullscreen Presentation Mode.',
+    explanation: 'You can attach images, audio clips, and videos right inside your quiz so they stay available offline.',
   },
   {
     id: 'q4',
     typeLabel: 'Multiple Choice',
-    prompt: 'How many question types are supported in Quizora 2.0.0?',
-    options: ['3 types', '4 types', '9 core + 1 legacy', '15 types'],
+    prompt: 'How many core question types are available in Quizora 2.0?',
+    options: ['3 types', '4 types', '9 core types', '15 types'],
     correctIndex: 2,
-    explanation: 'Quizora 2.0.0 supports 9 core question types (including Ordering, Poll, Short Answer, and Open-ended) plus legacy Image Question compatibility.',
+    explanation: 'Quizora 2.0 includes 9 core question types—from Multiple Choice and Ordering to Polls and Open-ended.',
   },
 ];
 
@@ -97,16 +97,16 @@ export default function InteractiveQuizDemo() {
   return (
     <div className="q-quiz-card" aria-live="polite">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14, gap: 12, flexWrap: 'wrap' }}>
-        <span className="pill pill--cyan">
-          {finished ? 'Session Complete' : `Question ${index + 1} of ${DEMO_QUESTIONS.length} · ${q.typeLabel}`}
+        <span className="pill">
+          {finished ? 'Quiz Complete' : `Question ${index + 1} of ${DEMO_QUESTIONS.length} · ${q.typeLabel}`}
         </span>
         <motion.span
           key={score}
-          initial={{ scale: 1.18, color: '#FFB86B' }}
-          animate={{ scale: 1, color: '#FFB86B' }}
-          transition={{ duration: 0.28 }}
+          initial={{ scale: 1.14 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 0.25 }}
           className="t-mono"
-          style={{ fontSize: '0.9rem', fontWeight: 700 }}
+          style={{ fontSize: '0.9rem', fontWeight: 700, color: '#FFFFFF' }}
         >
           Score: {score}/{DEMO_QUESTIONS.length}
         </motion.span>
@@ -118,15 +118,15 @@ export default function InteractiveQuizDemo() {
         aria-valuemin={0}
         aria-valuemax={100}
         aria-label="Quiz progress"
-        style={{ height: 7, borderRadius: 999, background: 'rgba(166, 174, 195, 0.16)', overflow: 'hidden', marginBottom: 24 }}
+        style={{ height: 6, borderRadius: 999, background: '#263247', overflow: 'hidden', marginBottom: 24 }}
       >
         <div
           style={{
             height: '100%',
             width: `${progress}%`,
-            background: 'linear-gradient(90deg, #7865F7, #35C9D8)',
+            background: '#FFFFFF',
             borderRadius: 999,
-            transition: 'width 360ms cubic-bezier(0.32, 0.72, 0, 1)',
+            transition: 'width 320ms cubic-bezier(0.32, 0.72, 0, 1)',
           }}
         />
       </div>
@@ -135,13 +135,13 @@ export default function InteractiveQuizDemo() {
         {!finished ? (
           <motion.div
             key={q.id}
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.24, ease: [0.32, 0.72, 0, 1] }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.22, ease: [0.32, 0.72, 0, 1] }}
             style={{ display: 'flex', flexDirection: 'column', gap: 18 }}
           >
-            <h3 className="t-h3" style={{ fontSize: 'clamp(1.15rem, 2vw, 1.45rem)' }}>
+            <h3 className="t-h3" style={{ fontSize: 'clamp(1.15rem, 2vw, 1.4rem)' }}>
               {q.prompt}
             </h3>
 
@@ -181,12 +181,12 @@ export default function InteractiveQuizDemo() {
               <motion.div
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.22 }}
+                transition={{ duration: 0.2 }}
                 style={{
                   padding: '14px 16px',
-                  borderRadius: 12,
-                  background: selected === q.correctIndex ? 'rgba(34, 197, 94, 0.1)' : 'rgba(120, 101, 247, 0.12)',
-                  border: `1px solid ${selected === q.correctIndex ? 'rgba(34, 197, 94, 0.35)' : 'rgba(120, 101, 247, 0.35)'}`,
+                  borderRadius: 10,
+                  background: '#0D1424',
+                  border: `1px solid ${selected === q.correctIndex ? 'rgba(34, 197, 94, 0.4)' : '#263247'}`,
                   display: 'flex',
                   flexWrap: 'wrap',
                   alignItems: 'center',
@@ -194,11 +194,11 @@ export default function InteractiveQuizDemo() {
                   gap: 14,
                 }}
               >
-                <p style={{ margin: 0, fontSize: '0.9375rem', color: '#F4F5FA', maxWidth: '58ch' }}>
+                <p style={{ margin: 0, fontSize: '0.9375rem', color: '#AAB4C5', maxWidth: '58ch' }}>
                   {q.explanation}
                 </p>
                 <button type="button" onClick={handleNext} className="btn btn--primary">
-                  {index + 1 < DEMO_QUESTIONS.length ? 'Next Question' : 'View Results'}
+                  {index + 1 < DEMO_QUESTIONS.length ? 'Next Question' : 'See Results'}
                 </button>
               </motion.div>
             )}
@@ -208,7 +208,7 @@ export default function InteractiveQuizDemo() {
             key="results"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
+            transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
             style={{ display: 'flex', flexDirection: 'column', gap: 16, alignItems: 'flex-start' }}
           >
             <h3 className="t-h2">
@@ -216,8 +216,8 @@ export default function InteractiveQuizDemo() {
             </h3>
             <p className="t-body t-muted">
               {score === DEMO_QUESTIONS.length
-                ? 'Perfect score. You know how Quizora Studio, .quizx, and Quizora Viewer work together offline.'
-                : 'Every answer included instant feedback — just like Quizora Viewer in fullscreen Presentation Mode.'}
+                ? 'Great job. That is the exact flow Quizora brings to your classroom—from creating a quiz to presenting it offline.'
+                : 'Every question includes instant feedback and explanations—just like presenting in Quizora Viewer.'}
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 4 }}>
               <button type="button" onClick={handleRestart} className="btn btn--primary">

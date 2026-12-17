@@ -12,7 +12,7 @@ import { withBase } from '../utils/paths';
           <QuizoraMark size={32} surface="dark" />
         </a>
         <p class="t-body t-muted q-footer__desc">
-          Local-first interactive educational quiz ecosystem. Create in Studio, export as <code>.quizx</code>, present offline in Viewer.
+          Create interactive quizzes with Quizora Studio and present them offline with Quizora Viewer.
         </p>
         <p class="t-mono q-footer__version">Version {QUIZORA_META.version} · {QUIZORA_META.tagline}</p>
       </div>
@@ -48,8 +48,8 @@ import { withBase } from '../utils/paths';
     </div>
 
     <div class="q-footer__bottom">
-      <p>© 2026 Quizora. Local-first educational technology.</p>
-      <p class="t-mono">No accounts · No telemetry · Offline-ready</p>
+      <p>© 2026 Quizora. Interactive classroom quizzes, offline-ready.</p>
+      <p class="t-mono">No accounts · No Wi-Fi needed</p>
     </div>
   </div>
 </footer>
@@ -58,7 +58,7 @@ import { withBase } from '../utils/paths';
   .q-footer {
     border-top: 1px solid var(--q-border);
     padding-block: clamp(48px, 6vw, 72px) 32px;
-    background: #080C18;
+    background: var(--q-black);
   }
   .q-footer__top {
     display: grid;
@@ -78,7 +78,7 @@ import { withBase } from '../utils/paths';
   }
   .q-footer__version {
     font-size: 0.8125rem;
-    color: var(--q-orange);
+    color: var(--q-text-secondary);
     margin: 0;
   }
   .q-footer__cols {
@@ -112,7 +112,7 @@ import { withBase } from '../utils/paths';
       transform var(--dur-fast) var(--ease-apple);
   }
   .q-footer__col a:hover {
-    color: var(--q-cyan);
+    color: #FFFFFF;
     transform: translateX(3px);
   }
   .q-footer__bottom {

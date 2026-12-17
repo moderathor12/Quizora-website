@@ -9,38 +9,38 @@ const STUDIO_TABS: { id: StudioTab; label: string; headline: string; desc: strin
   {
     id: 'dashboard',
     label: 'Dashboard',
-    headline: 'Your native desktop authoring workspace.',
-    desc: 'Create new quizzes, resume drafts stored locally in SQLite (WAL mode), and jump directly into Templates or the Media Library without signing in.',
+    headline: 'Start a new quiz or pick up right where you left off.',
+    desc: 'See your recent quizzes, open saved templates, or jump straight into your media folder without signing in.',
   },
   {
     id: 'library',
     label: 'Quiz Library',
-    headline: 'Search, favorite, archive, and export .quizx.',
-    desc: 'Manage your classroom quizzes with instant search, favorites, archive/unarchive, delete confirmation, and atomic .quizx export.',
+    headline: 'Keep all your class quizzes neatly organized.',
+    desc: 'Search by title, star your favorite activities, archive past terms, and save any quiz as a .quizx file.',
   },
   {
     id: 'editor',
     label: 'Quiz Editor',
-    headline: 'Multi-panel authoring with Undo/Redo & Inspector.',
-    desc: 'Configure points, time limits, difficulty, explanations, option randomization, and Quiz Settings — plus live Presentation Preview.',
+    headline: 'Build and refine questions with confidence.',
+    desc: 'Set points, timers, difficulty levels, and answer explanations—with undo/redo and an instant preview before class.',
   },
   {
     id: 'questions',
     label: 'Question Types',
-    headline: '9 core question types + v1.0 legacy compatibility.',
-    desc: 'Author Multiple Choice, True/False, Multiple Select, Short Answer, Fill in the Blank, Matching Pairs, Ordering, Poll, and Open-ended questions.',
+    headline: 'Choose from 9 core question formats.',
+    desc: 'Mix Multiple Choice, True/False, Multiple Select, Short Answer, Fill in the Blank, Matching Pairs, Ordering, Polls, and Open-ended prompts.',
   },
   {
     id: 'templates',
     label: 'Templates & Themes',
-    headline: 'Save as Template & 5 built-in themes.',
-    desc: 'Reuse quiz structures with Save as Template / Use Template and preview across Classic Blue, Midnight, Minimal Light, Neon, and Classroom.',
+    headline: 'Save reusable templates and pick a classroom look.',
+    desc: 'Turn any quiz into a template for future lessons and choose from 5 clean visual themes that match Quizora Viewer.',
   },
   {
     id: 'media',
     label: 'Media Library',
-    headline: 'Local images, audio, and video bundled cleanly.',
-    desc: 'Manage PNG, JPG, WebP, GIF, MP3, WAV, OGG, MP4, and WebM assets locally and bundle them into assets/ inside your .quizx package.',
+    headline: 'Add images, audio, and video that stay with your quiz.',
+    desc: 'Attach pictures, sound clips, or short videos so everything plays reliably offline in class.',
   },
 ];
 
@@ -74,7 +74,7 @@ export default function StudioShowcase() {
             <span />
           </div>
           <span className="q-window__title">Quizora Studio · {current.label}</span>
-          <span className="q-window__badge">Native SQLite</span>
+          <span className="q-window__badge">Desktop App</span>
         </div>
 
         <div className="q-window__body" style={{ padding: 'clamp(18px, 3vw, 28px)' }}>
@@ -91,16 +91,16 @@ export default function StudioShowcase() {
                 <h3 className="t-h3">{current.headline}</h3>
                 <p className="t-body t-muted">{current.desc}</p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 4 }}>
-                  <span className="pill pill--dark">No Account Required</span>
-                  <span className="pill pill--cyan">Rust + Slint 1.9</span>
+                  <span className="pill">No Sign-In Needed</span>
+                  <span className="pill">Works Offline</span>
                 </div>
               </div>
 
               <div
                 style={{
-                  borderRadius: 14,
-                  border: '1px solid rgba(166, 174, 195, 0.14)',
-                  background: '#10162B',
+                  borderRadius: 12,
+                  border: '1px solid #263247',
+                  background: '#0D1424',
                   padding: 18,
                   minHeight: 220,
                   display: 'flex',
@@ -111,17 +111,17 @@ export default function StudioShowcase() {
               >
                 {active === 'dashboard' && (
                   <>
-                    <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#35C9D8' }}>Workspace Summary</div>
+                    <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#FFFFFF' }}>Workspace Overview</div>
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
                       {[
-                        ['Quiz Library', 'Local SQLite (WAL)'],
-                        ['Templates', 'Save & Reuse'],
-                        ['Media Library', 'Images, Audio, Video'],
-                        ['Settings', 'Dark & Light UI'],
+                        ['Quiz Library', 'All your saved quizzes'],
+                        ['Templates', 'Save & reuse structures'],
+                        ['Media Library', 'Images, audio & video'],
+                        ['Appearance', 'Dark & Light mode'],
                       ].map(([k, v]) => (
-                        <div key={k} style={{ background: '#171F38', padding: 12, borderRadius: 10, border: '1px solid rgba(166,174,195,0.14)' }}>
-                          <div style={{ fontWeight: 600, fontSize: '0.875rem', color: '#F4F5FA' }}>{k}</div>
-                          <div style={{ fontSize: '0.75rem', color: '#A6AEC3', marginTop: 2 }}>{v}</div>
+                        <div key={k} style={{ background: '#131C2E', padding: 12, borderRadius: 9, border: '1px solid #263247' }}>
+                          <div style={{ fontWeight: 600, fontSize: '0.875rem', color: '#FFFFFF' }}>{k}</div>
+                          <div style={{ fontSize: '0.75rem', color: '#AAB4C5', marginTop: 2 }}>{v}</div>
                         </div>
                       ))}
                     </div>
@@ -130,18 +130,18 @@ export default function StudioShowcase() {
 
                 {active === 'library' && (
                   <>
-                    <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#35C9D8' }}>Quiz Library</div>
+                    <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#FFFFFF' }}>Quiz Library</div>
                     {[
                       ['Biology — Cell Structure', '12 questions · Classic Blue'],
                       ['World Geography Review', '15 questions · Classroom'],
                       ['Physics Midterm Prep', '10 questions · Midnight'],
                     ].map(([title, meta]) => (
-                      <div key={title} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#171F38', padding: '10px 12px', borderRadius: 10, border: '1px solid rgba(166,174,195,0.14)' }}>
+                      <div key={title} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#131C2E', padding: '10px 12px', borderRadius: 9, border: '1px solid #263247' }}>
                         <div>
-                          <div style={{ fontWeight: 600, fontSize: '0.875rem', color: '#F4F5FA' }}>{title}</div>
-                          <div style={{ fontSize: '0.75rem', color: '#A6AEC3' }}>{meta}</div>
+                          <div style={{ fontWeight: 600, fontSize: '0.875rem', color: '#FFFFFF' }}>{title}</div>
+                          <div style={{ fontSize: '0.75rem', color: '#AAB4C5' }}>{meta}</div>
                         </div>
-                        <span className="t-mono" style={{ fontSize: '0.75rem', color: '#35C9D8', fontWeight: 600 }}>.quizx</span>
+                        <span className="t-mono" style={{ fontSize: '0.75rem', color: '#FFFFFF', fontWeight: 600 }}>.quizx</span>
                       </div>
                     ))}
                   </>
@@ -149,16 +149,16 @@ export default function StudioShowcase() {
 
                 {active === 'editor' && (
                   <>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8125rem', fontWeight: 600, color: '#35C9D8' }}>
-                      <span>Inspector · Multiple Choice</span>
-                      <span className="t-mono" style={{ color: '#FFB86B' }}>30s · 1000 pts</span>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8125rem', fontWeight: 600, color: '#AAB4C5' }}>
+                      <span>Multiple Choice</span>
+                      <span className="t-mono" style={{ color: '#FFFFFF' }}>30s · 1,000 pts</span>
                     </div>
-                    <div style={{ background: '#171F38', padding: 12, borderRadius: 10, border: '1px solid rgba(166,174,195,0.16)', fontSize: '0.9rem', fontWeight: 600 }}>
-                      What happens when you export a quiz in Studio?
+                    <div style={{ background: '#131C2E', padding: 12, borderRadius: 9, border: '1px solid #263247', fontSize: '0.9rem', fontWeight: 600 }}>
+                      What happens when you save a quiz in Studio?
                     </div>
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-                      {['Packages manifest + quiz + assets', 'Requires cloud login', 'Deletes local draft', 'Converts to plain text'].map((o, i) => (
-                        <div key={o} style={{ padding: '8px 10px', borderRadius: 8, background: i === 0 ? 'rgba(53,201,216,0.12)' : '#171F38', border: `1px solid ${i === 0 ? '#35C9D8' : 'rgba(166,174,195,0.14)'}`, fontSize: '0.8125rem', fontWeight: 500 }}>
+                      {['Creates a portable .quizx file', 'Requires cloud login', 'Deletes your draft', 'Removes attached media'].map((o, i) => (
+                        <div key={o} style={{ padding: '8px 10px', borderRadius: 8, background: i === 0 ? 'rgba(34,197,94,0.12)' : '#131C2E', border: `1px solid ${i === 0 ? '#22C55E' : '#263247'}`, fontSize: '0.8125rem', fontWeight: 500 }}>
                           {o}
                         </div>
                       ))}
@@ -168,10 +168,10 @@ export default function StudioShowcase() {
 
                 {active === 'questions' && (
                   <>
-                    <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#35C9D8' }}>Implemented Question Schemas (9+1)</div>
+                    <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#FFFFFF' }}>Supported Question Types</div>
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-                      {['Multiple Choice', 'True / False', 'Multiple Select', 'Short Answer', 'Fill in the Blank', 'Matching Pairs', 'Ordering', 'Poll', 'Open-ended', 'Image (Legacy)'].map((qt) => (
-                        <div key={qt} style={{ background: '#171F38', padding: '8px 11px', borderRadius: 9, border: '1px solid rgba(166,174,195,0.14)', fontSize: '0.8125rem', fontWeight: 600, color: '#F4F5FA' }}>
+                      {['Multiple Choice', 'True / False', 'Multiple Select', 'Short Answer', 'Fill in the Blank', 'Matching Pairs', 'Ordering', 'Poll', 'Open-ended', 'Image Question'].map((qt) => (
+                        <div key={qt} style={{ background: '#131C2E', padding: '8px 11px', borderRadius: 8, border: '1px solid #263247', fontSize: '0.8125rem', fontWeight: 600, color: '#FFFFFF' }}>
                           {qt}
                         </div>
                       ))}
@@ -181,7 +181,7 @@ export default function StudioShowcase() {
 
                 {active === 'templates' && (
                   <>
-                    <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#35C9D8' }}>Select a Built-in Theme</div>
+                    <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#FFFFFF' }}>Select a Presentation Theme</div>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                       {QUIZORA_META.themes.map((th) => (
                         <button
@@ -190,10 +190,10 @@ export default function StudioShowcase() {
                           onClick={() => setSelectedTheme(th.id)}
                           style={{
                             padding: '8px 12px',
-                            borderRadius: 10,
-                            border: selectedTheme === th.id ? `2px solid ${th.accent}` : '1px solid rgba(166,174,195,0.2)',
+                            borderRadius: 8,
+                            border: selectedTheme === th.id ? '2px solid #FFFFFF' : '1px solid #263247',
                             background: th.bg,
-                            color: th.id === 'minimal_light' ? '#0F172A' : '#F4F5FA',
+                            color: th.id === 'minimal_light' ? '#080D19' : '#FFFFFF',
                             fontSize: '0.8125rem',
                             fontWeight: 600,
                             cursor: 'pointer',
@@ -203,24 +203,24 @@ export default function StudioShowcase() {
                         </button>
                       ))}
                     </div>
-                    <div style={{ fontSize: '0.8125rem', color: '#A6AEC3' }}>
-                      Active theme token: <code>{selectedTheme}</code> — shared identically between Studio Preview and Viewer.
+                    <div style={{ fontSize: '0.8125rem', color: '#AAB4C5' }}>
+                      Selected theme: <code>{selectedTheme}</code> — displays identically in Quizora Viewer.
                     </div>
                   </>
                 )}
 
                 {active === 'media' && (
                   <>
-                    <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#35C9D8' }}>Bundled Asset Directories</div>
+                    <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#FFFFFF' }}>Supported Media Types</div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                       {[
-                        ['assets/images/', 'PNG, JPG, WebP, GIF for visual prompts'],
-                        ['assets/audio/', 'MP3, WAV, OGG local audio clips'],
-                        ['assets/videos/', 'MP4, WebM embedded video clips'],
-                      ].map(([path, note]) => (
-                        <div key={path} style={{ background: '#171F38', padding: '10px 12px', borderRadius: 10, border: '1px solid rgba(166,174,195,0.14)' }}>
-                          <div className="t-mono" style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#35C9D8' }}>{path}</div>
-                          <div style={{ fontSize: '0.75rem', color: '#A6AEC3', marginTop: 2 }}>{note}</div>
+                        ['Images', 'PNG, JPG, WebP, and GIF for visual questions'],
+                        ['Audio', 'MP3, WAV, and OGG for listening activities'],
+                        ['Video', 'MP4 and WebM clips bundled inside your quiz'],
+                      ].map(([kind, note]) => (
+                        <div key={kind} style={{ background: '#131C2E', padding: '10px 12px', borderRadius: 9, border: '1px solid #263247' }}>
+                          <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#FFFFFF' }}>{kind}</div>
+                          <div style={{ fontSize: '0.75rem', color: '#AAB4C5', marginTop: 2 }}>{note}</div>
                         </div>
                       ))}
                     </div>

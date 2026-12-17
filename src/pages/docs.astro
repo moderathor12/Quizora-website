@@ -5,33 +5,44 @@ import { withBase } from '../utils/paths';
 ---
 
 <BaseLayout
-  title="Documentation — Quizora Guide"
-  description="Documentation for Quizora Studio, Quizora Viewer, the .quizx package specification, and offline classroom workflows."
+  title="User Guide — Quizora"
+  description="Step-by-step user guide for installing Quizora, creating quizzes in Studio, opening .quizx files, and presenting in Quizora Viewer."
 >
   <section class="section section--dark" style="padding-top: calc(var(--nav-height) + 56px);">
     <div class="container">
-      <div class="section-header" style="max-width: 760px;">
-        <span class="pill pill--dark hero-anim hero-anim--1" style="width: fit-content;">Documentation · v{QUIZORA_META.version}</span>
-        <h1 class="t-hero hero-anim hero-anim--2">Everything you need to author and present.</h1>
+      <div class="section-header" style="max-width: 740px;">
+        <span class="pill hero-anim hero-anim--1" style="width: fit-content;">User Guide · Quizora {QUIZORA_META.version}</span>
+        <h1 class="t-hero hero-anim hero-anim--2">How to use Quizora.</h1>
         <p class="t-lead t-muted hero-anim hero-anim--3">
-          Clear guides covering Studio authoring, Viewer offline sessions, and the <code>.quizx</code> v1.0 specification.
+          Everything you need to install Quizora, create your first quiz, and present it smoothly in class.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="section section--deep">
+  <section class="section section--secondary">
     <div class="container">
       <div class="grid-2 reveal-stagger">
         <article class="surface-card">
-          <span class="pill pill--dark">01 · Authoring</span>
-          <h2 class="t-h3" style="margin-top: 14px;">Quizora Studio Quick Start</h2>
+          <span class="pill">01 · Installation</span>
+          <h2 class="t-h3" style="margin-top: 14px;">Installing on Windows</h2>
           <ol class="t-body t-muted" style="margin-top: 12px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
-            <li>Launch <code class="t-mono">quizora-studio.exe</code> on Windows (no account required).</li>
-            <li>Create a new quiz from the Dashboard or use a saved Template.</li>
-            <li>Add questions across 9+1 types and attach local media assets.</li>
-            <li>Choose one of 5 built-in themes and test in Quiz Preview.</li>
-            <li>Click Export to save a checksum-verified <code class="t-mono">.quizx</code> file.</li>
+            <li>Go to the Download page and get the Windows Installer or Portable ZIP.</li>
+            <li>Run the installer (or extract the ZIP folder) on Windows 10 or Windows 11.</li>
+            <li>Launch Quizora Studio or Quizora Viewer from your Start Menu or folder.</li>
+          </ol>
+          <div style="margin-top: 18px;">
+            <a href={withBase('download')} class="btn btn--secondary-dark">Go to Download →</a>
+          </div>
+        </article>
+
+        <article class="surface-card">
+          <span class="pill">02 · Creating Quizzes</span>
+          <h2 class="t-h3" style="margin-top: 14px;">Using Quizora Studio</h2>
+          <ol class="t-body t-muted" style="margin-top: 12px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
+            <li>Open Quizora Studio and click New Quiz (or pick a saved Template).</li>
+            <li>Add questions across 9 core types and attach any images, audio, or video.</li>
+            <li>Choose a theme, test your quiz in Preview, and save it as a <code>.quizx</code> file.</li>
           </ol>
           <div style="margin-top: 18px;">
             <a href={withBase('studio')} class="btn btn--secondary-dark">Studio Overview →</a>
@@ -39,14 +50,12 @@ import { withBase } from '../utils/paths';
         </article>
 
         <article class="surface-card">
-          <span class="pill pill--cyan">02 · Presentation</span>
-          <h2 class="t-h3" style="margin-top: 14px;">Quizora Viewer Quick Start</h2>
+          <span class="pill">03 · Presenting</span>
+          <h2 class="t-h3" style="margin-top: 14px;">Using Quizora Viewer</h2>
           <ol class="t-body t-muted" style="margin-top: 12px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
-            <li>Install Quizora 2.0.0 on Windows or extract the Portable ZIP.</li>
-            <li>Double-click any <code class="t-mono">.quizx</code> file or open it from the Viewer Home screen.</li>
-            <li>Present in 16:9 or Fullscreen (<code class="t-mono">F11</code>) with the live 250ms countdown timer.</li>
-            <li>Review instant answer reveal, explanations, and ranked Leaderboard.</li>
-            <li>Inspect past runs in local SQLite Session History.</li>
+            <li>Double-click any <code>.quizx</code> file (or open it from Viewer’s Home screen).</li>
+            <li>Press <code>F11</code> to switch to fullscreen on your classroom display.</li>
+            <li>Guide students through timers, answer reveals, and final scores—no Wi-Fi required.</li>
           </ol>
           <div style="margin-top: 18px;">
             <a href={withBase('viewer')} class="btn btn--secondary-dark">Viewer Overview →</a>
@@ -54,24 +63,15 @@ import { withBase } from '../utils/paths';
         </article>
 
         <article class="surface-card">
-          <span class="pill pill--orange">03 · Format</span>
-          <h2 class="t-h3" style="margin-top: 14px;">.quizx Specification (v1.0)</h2>
-          <p class="t-body t-muted" style="margin-top: 10px;">
-            Learn how <code class="t-mono">manifest.json</code>, <code class="t-mono">quiz.json</code>, and <code class="t-mono">assets/</code> are structured, versioned, and verified with SHA-256 checksums.
-          </p>
+          <span class="pill">04 · Troubleshooting</span>
+          <h2 class="t-h3" style="margin-top: 14px;">Common Questions &amp; Tips</h2>
+          <ul class="t-body t-muted" style="margin-top: 12px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
+            <li><strong>Windows SmartScreen notice:</strong> Current releases are unsigned; choose “More info → Run anyway” if prompted.</li>
+            <li><strong>Moving quizzes to another PC:</strong> Copy only the <code>.quizx</code> file—your media is already inside it.</li>
+            <li><strong>More answers:</strong> Check the FAQ page for quick troubleshooting.</li>
+          </ul>
           <div style="margin-top: 18px;">
-            <a href={withBase('quizx')} class="btn btn--secondary-dark">Read .quizx Spec →</a>
-          </div>
-        </article>
-
-        <article class="surface-card">
-          <span class="pill pill--dark">04 · Source Docs</span>
-          <h2 class="t-h3" style="margin-top: 14px;">Architecture &amp; Security</h2>
-          <p class="t-body t-muted" style="margin-top: 10px;">
-            Full technical documentation (PRD, Architecture, Data Model, Security, and API/IPC specs) lives in the <code class="t-mono">docs/</code> folder of the Quizora repository.
-          </p>
-          <div style="margin-top: 18px;">
-            <a href={QUIZORA_META.repoUrl} target="_blank" rel="noopener noreferrer" class="btn btn--secondary-dark">View on GitHub →</a>
+            <a href={withBase('faq')} class="btn btn--secondary-dark">Open FAQ →</a>
           </div>
         </article>
       </div>

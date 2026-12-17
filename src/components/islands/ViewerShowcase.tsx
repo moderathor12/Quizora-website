@@ -8,38 +8,38 @@ const VIEWER_TABS: { id: ViewerScreen; label: string; title: string; summary: st
   {
     id: 'open',
     label: 'Open .quizx',
-    title: 'Native Windows file association & validation',
-    summary: 'Double-click any .quizx package or open it from the Viewer Home screen. Manifest, version compatibility, and SHA-256 checksum are verified offline.',
+    title: 'Open any .quizx quiz file with a double-click',
+    summary: 'Open quizzes directly from your desktop, USB drive, or recent files list—even without an internet connection.',
   },
   {
     id: 'info',
     label: 'Quiz Info',
-    title: 'Mode selection & session setup',
-    summary: 'Inspect question count, media status, and theme in the Quiz Preview Panel, then launch your session.',
+    title: 'Review the quiz before starting',
+    summary: 'See the quiz title, question count, and attached media, then launch when your class is ready.',
   },
   {
     id: 'present',
     label: 'Presentation',
-    title: '16:9 classroom stage & Fullscreen (F11) mode',
-    summary: 'Built for projectors and classroom displays with clear typography, live 250ms countdown timer, and keyboard-friendly controls.',
+    title: 'Clean 16:9 & Fullscreen (F11) classroom stage',
+    summary: 'Designed for projectors and large displays with clear text, a live countdown timer, and keyboard navigation.',
   },
   {
     id: 'feedback',
     label: 'Feedback',
-    title: 'Immediate answer verification & explanations',
-    summary: 'Deterministic and time-bonus scoring highlights the verified answer and displays optional author explanations.',
+    title: 'Instant answer reveal and explanations',
+    summary: 'Show students the right answer right away, award time-bonus points, and display helpful explanations.',
   },
   {
     id: 'results',
     label: 'Results',
-    title: 'Local SQLite session summary & history',
-    summary: 'Review accuracy, total points, and question breakdown — saved automatically in local SQLite (WAL mode) session history.',
+    title: 'Clear summary saved on your computer',
+    summary: 'Review final accuracy and total points after the quiz finishes, with past sessions kept in Session History.',
   },
   {
     id: 'leaderboard',
     label: 'Leaderboard',
-    title: 'Team & participant rankings',
-    summary: 'Celebrate classroom participation with instant local leaderboard rankings stored in Session History.',
+    title: 'Celebrate top scores in class',
+    summary: 'Keep classroom sessions engaging with ranked results and an instant Restart option for another round.',
   },
 ];
 
@@ -81,7 +81,7 @@ export default function ViewerShowcase() {
             <span />
           </div>
           <span className="q-window__title">Quizora Viewer · {current.label}</span>
-          <span className="q-window__badge">Rust + Slint · Offline</span>
+          <span className="q-window__badge">Offline Player</span>
         </div>
 
         <div className="q-window__body" style={{ padding: 'clamp(18px, 3vw, 28px)' }}>
@@ -98,16 +98,16 @@ export default function ViewerShowcase() {
                 <h3 className="t-h3">{current.title}</h3>
                 <p className="t-body t-muted">{current.summary}</p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 4 }}>
-                  <span className="pill pill--cyan">100% Offline</span>
-                  <span className="pill pill--dark">Local SQLite</span>
+                  <span className="pill">100% Offline</span>
+                  <span className="pill">Fullscreen (F11)</span>
                 </div>
               </div>
 
               <div
                 style={{
-                  borderRadius: 14,
-                  border: '1px solid rgba(166, 174, 195, 0.16)',
-                  background: '#10162B',
+                  borderRadius: 12,
+                  border: '1px solid #263247',
+                  background: '#0D1424',
                   padding: 18,
                   minHeight: 220,
                   display: 'flex',
@@ -118,16 +118,16 @@ export default function ViewerShowcase() {
               >
                 {screen === 'open' && (
                   <>
-                    <div className="t-mono" style={{ fontSize: '0.8125rem', color: '#35C9D8' }}>biology-cell-unit.quizx</div>
+                    <div className="t-mono" style={{ fontSize: '0.8125rem', color: '#FFFFFF' }}>biology-cell-unit.quizx</div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                       {[
-                        ['Format', 'quizora-quizx v1.0'],
-                        ['Checksum', 'SHA-256 Verified'],
-                        ['Archive Limits', 'Passed (<500 MB)'],
+                        ['Status', 'Ready to present'],
+                        ['Media', 'Images & audio included'],
+                        ['Connection', 'Offline ready'],
                       ].map(([k, v]) => (
-                        <div key={k} style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 12px', borderRadius: 8, background: '#171F38', fontSize: '0.8125rem' }}>
-                          <span style={{ color: '#A6AEC3' }}>{k}</span>
-                          <span style={{ color: '#22C55E', fontWeight: 600 }}>{v}</span>
+                        <div key={k} style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 12px', borderRadius: 8, background: '#131C2E', fontSize: '0.8125rem' }}>
+                          <span style={{ color: '#AAB4C5' }}>{k}</span>
+                          <span style={{ color: '#FFFFFF', fontWeight: 600 }}>{v}</span>
                         </div>
                       ))}
                     </div>
@@ -137,10 +137,10 @@ export default function ViewerShowcase() {
                 {screen === 'info' && (
                   <>
                     <div style={{ fontWeight: 700, fontSize: '1rem' }}>Biology — Cell Structure</div>
-                    <div style={{ fontSize: '0.8125rem', color: '#A6AEC3' }}>12 Questions · Bundled Images · Theme: Classroom</div>
+                    <div style={{ fontSize: '0.8125rem', color: '#AAB4C5' }}>12 Questions · Classroom Theme</div>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
                       {['Individual', 'Team', 'Self-paced'].map((mode, i) => (
-                        <div key={mode} style={{ textAlign: 'center', padding: '10px 8px', borderRadius: 10, border: `1px solid ${i === 1 ? '#7865F7' : 'rgba(166,174,195,0.18)'}`, background: i === 1 ? 'rgba(120,101,247,0.18)' : '#171F38', fontSize: '0.8125rem', fontWeight: 600 }}>
+                        <div key={mode} style={{ textAlign: 'center', padding: '10px 8px', borderRadius: 8, border: `1px solid ${i === 1 ? '#FFFFFF' : '#263247'}`, background: i === 1 ? 'rgba(255,255,255,0.1)' : '#131C2E', fontSize: '0.8125rem', fontWeight: 600 }}>
                           {mode}
                         </div>
                       ))}
@@ -150,19 +150,19 @@ export default function ViewerShowcase() {
 
                 {screen === 'present' && (
                   <>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8125rem', color: '#A6AEC3' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8125rem', color: '#AAB4C5' }}>
                       <span>Question 4 / 12</span>
-                      <span className="t-mono" style={{ color: '#FFB86B', fontWeight: 700 }}>00:{String(seconds).padStart(2, '0')}</span>
+                      <span className="t-mono" style={{ color: '#FFFFFF', fontWeight: 700 }}>00:{String(seconds).padStart(2, '0')}</span>
                     </div>
                     <div className="q-viewer-timer">
                       <div className="q-viewer-timer__fill" style={{ width: `${(seconds / 30) * 100}%` }} />
                     </div>
                     <div style={{ fontWeight: 600, fontSize: '0.95rem' }}>
-                      Which organelle generates most of the cell's ATP?
+                      Which organelle generates most of the cell’s energy?
                     </div>
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, fontSize: '0.8125rem' }}>
                       {['Mitochondria', 'Golgi apparatus', 'Ribosome', 'Lysosome'].map((opt, idx) => (
-                        <div key={opt} style={{ padding: '8px 10px', borderRadius: 8, border: `1px solid ${idx === 0 ? '#35C9D8' : 'rgba(166,174,195,0.16)'}`, background: idx === 0 ? 'rgba(53,201,216,0.14)' : '#171F38' }}>
+                        <div key={opt} style={{ padding: '8px 10px', borderRadius: 8, border: `1px solid ${idx === 0 ? '#FFFFFF' : '#263247'}`, background: idx === 0 ? 'rgba(255,255,255,0.1)' : '#131C2E' }}>
                           {opt}
                         </div>
                       ))}
@@ -172,42 +172,42 @@ export default function ViewerShowcase() {
 
                 {screen === 'feedback' && (
                   <>
-                    <div style={{ fontSize: '0.8125rem', fontWeight: 700, color: '#22C55E' }}>Correct Answer · +940 pts (Time Bonus)</div>
-                    <div style={{ padding: 12, borderRadius: 10, background: 'rgba(34,197,94,0.12)', border: '1px solid rgba(34,197,94,0.35)', fontSize: '0.875rem' }}>
-                      Mitochondria produce ATP through oxidative phosphorylation.
+                    <div style={{ fontSize: '0.8125rem', fontWeight: 700, color: '#22C55E' }}>Correct Answer · +940 pts</div>
+                    <div style={{ padding: 12, borderRadius: 9, background: 'rgba(34,197,94,0.12)', border: '1px solid rgba(34,197,94,0.4)', fontSize: '0.875rem' }}>
+                      Mitochondria produce energy (ATP) for the cell.
                     </div>
-                    <div style={{ fontSize: '0.75rem', color: '#A6AEC3' }}>Press Enter or click Next to advance</div>
+                    <div style={{ fontSize: '0.75rem', color: '#AAB4C5' }}>Press Next to continue</div>
                   </>
                 )}
 
                 {screen === 'results' && (
                   <>
-                    <div style={{ fontSize: '0.8125rem', color: '#35C9D8' }}>Session Saved to Local SQLite</div>
+                    <div style={{ fontSize: '0.8125rem', color: '#AAB4C5' }}>Session Complete</div>
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-                      <div style={{ padding: 12, borderRadius: 10, background: '#171F38' }}>
-                        <div style={{ fontSize: '0.75rem', color: '#A6AEC3' }}>Accuracy</div>
+                      <div style={{ padding: 12, borderRadius: 9, background: '#131C2E', border: '1px solid #263247' }}>
+                        <div style={{ fontSize: '0.75rem', color: '#AAB4C5' }}>Accuracy</div>
                         <div style={{ fontSize: '1.35rem', fontWeight: 700 }}>11 / 12</div>
                       </div>
-                      <div style={{ padding: 12, borderRadius: 10, background: '#171F38' }}>
-                        <div style={{ fontSize: '0.75rem', color: '#A6AEC3' }}>Total Score</div>
-                        <div style={{ fontSize: '1.35rem', fontWeight: 700, color: '#FFB86B' }}>10,420</div>
+                      <div style={{ padding: 12, borderRadius: 9, background: '#131C2E', border: '1px solid #263247' }}>
+                        <div style={{ fontSize: '0.75rem', color: '#AAB4C5' }}>Total Score</div>
+                        <div style={{ fontSize: '1.35rem', fontWeight: 700 }}>10,420</div>
                       </div>
                     </div>
-                    <div className="t-mono" style={{ fontSize: '0.75rem', color: '#A6AEC3' }}>Stored in local WAL SQLite</div>
+                    <div style={{ fontSize: '0.75rem', color: '#AAB4C5' }}>Saved to Session History</div>
                   </>
                 )}
 
                 {screen === 'leaderboard' && (
                   <>
-                    <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#A6AEC3' }}>Team Mode Standings</div>
+                    <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#AAB4C5' }}>Class Standings</div>
                     {[
                       ['1. Team Curie', '10,420 pts'],
                       ['2. Team Turing', '9,850 pts'],
                       ['3. Team Lovelace', '9,210 pts'],
                     ].map(([team, pts], idx) => (
-                      <div key={team} style={{ display: 'flex', justifyContent: 'space-between', padding: '9px 12px', borderRadius: 9, background: idx === 0 ? 'rgba(120,101,247,0.18)' : '#171F38', border: `1px solid ${idx === 0 ? 'rgba(120,101,247,0.4)' : 'transparent'}`, fontSize: '0.875rem', fontWeight: 600 }}>
+                      <div key={team} style={{ display: 'flex', justifyContent: 'space-between', padding: '9px 12px', borderRadius: 8, background: idx === 0 ? 'rgba(255,255,255,0.1)' : '#131C2E', border: `1px solid ${idx === 0 ? '#FFFFFF' : '#263247'}`, fontSize: '0.875rem', fontWeight: 600 }}>
                         <span>{team}</span>
-                        <span className="t-mono" style={{ color: idx === 0 ? '#FFB86B' : '#35C9D8' }}>{pts}</span>
+                        <span className="t-mono">{pts}</span>
                       </div>
                     ))}
                   </>

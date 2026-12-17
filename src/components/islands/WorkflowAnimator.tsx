@@ -7,31 +7,31 @@ const STEPS = [
     step: '01',
     title: 'Create',
     app: 'Quizora Studio',
-    detail: 'Author questions across 9+1 formats, attach local media, and pick a theme on Windows.',
+    detail: 'Write questions, add images or audio, and choose a classroom theme.',
   },
   {
     step: '02',
-    title: 'Export',
-    app: '.quizx Package',
-    detail: 'Bundle manifest.json, quiz.json, and assets/ into a single checksum-verified .quizx archive.',
+    title: 'Save',
+    app: '.quizx File',
+    detail: 'Save your complete quiz and media into a single portable .quizx file.',
   },
   {
     step: '03',
-    title: 'Open',
-    app: 'Quizora Viewer',
-    detail: 'Transfer via USB or local share and open directly on Windows — zero internet or login needed.',
+    title: 'Share',
+    app: 'USB or Folder',
+    detail: 'Copy your .quizx file to a USB drive, school folder, or classroom PC.',
   },
   {
     step: '04',
     title: 'Present',
-    app: 'Classroom Stage',
-    detail: 'Run 16:9 or Fullscreen (F11) sessions with 250ms countdown timers and instant answer reveal.',
+    app: 'Quizora Viewer',
+    detail: 'Open the file on Windows and present fullscreen—even with no Wi-Fi.',
   },
   {
     step: '05',
-    title: 'Results',
-    app: 'Local SQLite',
-    detail: 'Review scores, ranked leaderboards, and session history stored locally in WAL-mode SQLite.',
+    title: 'Review',
+    app: 'Results & History',
+    detail: 'See scores, class standings, and review past sessions anytime.',
   },
 ];
 
@@ -48,15 +48,15 @@ export default function WorkflowAnimator() {
         aria-valuemin={0}
         aria-valuemax={100}
         aria-label="Workflow progression"
-        style={{ height: 4, borderRadius: 999, background: 'rgba(166, 174, 195, 0.16)', overflow: 'hidden' }}
+        style={{ height: 4, borderRadius: 999, background: '#263247', overflow: 'hidden' }}
       >
         <div
           style={{
             height: '100%',
             width: `${progressPct}%`,
-            background: 'linear-gradient(90deg, #7865F7, #35C9D8)',
+            background: '#FFFFFF',
             borderRadius: 999,
-            transition: 'width 320ms cubic-bezier(0.32, 0.72, 0, 1)',
+            transition: 'width 300ms cubic-bezier(0.32, 0.72, 0, 1)',
           }}
         />
       </div>
@@ -70,7 +70,6 @@ export default function WorkflowAnimator() {
       >
         {STEPS.map((s, idx) => {
           const isActive = idx === active;
-          const isDone = idx < active;
           return (
             <button
               key={s.step}
@@ -79,18 +78,18 @@ export default function WorkflowAnimator() {
               style={{
                 textAlign: 'left',
                 padding: '16px 18px',
-                borderRadius: 14,
-                border: `1px solid ${isActive ? '#7865F7' : isDone ? 'rgba(53,201,216,0.4)' : 'rgba(166,174,195,0.16)'}`,
-                background: isActive ? 'rgba(120,101,247,0.16)' : '#171F38',
-                color: '#F4F5FA',
+                borderRadius: 12,
+                border: `1px solid ${isActive ? '#FFFFFF' : '#263247'}`,
+                background: isActive ? '#19243B' : '#131C2E',
+                color: '#FFFFFF',
                 cursor: 'pointer',
-                transition: 'border-color 180ms ease, background-color 180ms ease, transform 180ms ease',
+                transition: 'border-color 180ms ease, background-color 180ms ease',
               }}
             >
-              <div className="t-mono" style={{ fontSize: '0.75rem', color: isActive ? '#35C9D8' : '#A6AEC3', marginBottom: 6 }}>
+              <div className="t-mono" style={{ fontSize: '0.75rem', color: isActive ? '#FFFFFF' : '#AAB4C5', marginBottom: 6 }}>
                 {s.step} · {s.app}
               </div>
-              <div style={{ fontSize: '1.125rem', fontWeight: 700 }}>{s.title}</div>
+              <div style={{ fontSize: '1.1rem', fontWeight: 700 }}>{s.title}</div>
             </button>
           );
         })}
@@ -98,10 +97,10 @@ export default function WorkflowAnimator() {
 
       <div
         style={{
-          borderRadius: 16,
-          border: '1px solid rgba(166, 174, 195, 0.18)',
-          background: '#171F38',
-          padding: '22px 26px',
+          borderRadius: 14,
+          border: '1px solid #263247',
+          background: '#131C2E',
+          padding: '20px 24px',
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'center',
@@ -118,10 +117,10 @@ export default function WorkflowAnimator() {
             transition={{ duration: 0.2 }}
             style={{ display: 'flex', flexDirection: 'column', gap: 6 }}
           >
-            <span className="t-mono" style={{ fontSize: '0.8125rem', color: '#FFB86B' }}>
-              Stage {current.step} — {current.app}
+            <span className="t-mono" style={{ fontSize: '0.8125rem', color: '#AAB4C5' }}>
+              Step {current.step} — {current.app}
             </span>
-            <p style={{ margin: 0, fontSize: '1.0625rem', color: '#F4F5FA', maxWidth: '62ch' }}>
+            <p style={{ margin: 0, fontSize: '1.0625rem', color: '#FFFFFF', maxWidth: '62ch' }}>
               {current.detail}
             </p>
           </motion.div>
@@ -131,7 +130,7 @@ export default function WorkflowAnimator() {
           className="btn btn--secondary-dark"
           onClick={() => setActive((a) => (a + 1) % STEPS.length)}
         >
-          Next Stage →
+          Next Step →
         </button>
       </div>
     </div>

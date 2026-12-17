@@ -125,12 +125,12 @@ const navLinks = [
 
   .q-nav__link:hover {
     color: var(--q-text-primary);
-    background-color: rgba(120, 101, 247, 0.12);
+    background-color: rgba(255, 255, 255, 0.08);
   }
 
   .q-nav__link.is-active {
     color: var(--q-text-primary);
-    background-color: rgba(120, 101, 247, 0.2);
+    background-color: rgba(255, 255, 255, 0.12);
   }
 
   .q-nav__link.is-active::after {
@@ -142,7 +142,7 @@ const navLinks = [
     width: 14px;
     height: 2px;
     border-radius: 999px;
-    background: var(--q-cyan);
+    background: #FFFFFF;
   }
 
   .q-nav__actions {
@@ -165,26 +165,25 @@ const navLinks = [
     height: 44px;
     border: 1px solid var(--q-border);
     border-radius: var(--radius-sm);
-    background: rgba(23, 31, 56, 0.75);
+    background: var(--q-bg-elevated);
     color: var(--q-text-primary);
     cursor: pointer;
     transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
   }
 
   .q-nav__toggle:hover {
-    border-color: rgba(120, 101, 247, 0.45);
-    background: var(--q-bg-elevated);
+    border-color: var(--q-border-strong);
+    background: var(--q-bg-elevated-hover);
   }
 
   .q-drawer {
     position: fixed;
     top: var(--nav-height);
     inset-inline: 0;
-    background: rgba(11, 16, 32, 0.97);
-    backdrop-filter: blur(18px);
+    background: rgba(8, 13, 25, 0.98);
     border-bottom: 1px solid var(--q-border);
     padding: var(--space-5) var(--gutter) var(--space-6);
-    animation: qDrawerIn 220ms var(--ease-out-expo);
+    animation: qDrawerIn 200ms var(--ease-out-expo);
   }
 
   @keyframes qDrawerIn {
@@ -211,7 +210,7 @@ const navLinks = [
   }
 
   .q-drawer__link:hover {
-    background: rgba(120, 101, 247, 0.14);
+    background: rgba(255, 255, 255, 0.08);
     transform: translateX(4px);
   }
 

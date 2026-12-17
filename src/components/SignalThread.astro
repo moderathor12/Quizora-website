@@ -1,6 +1,5 @@
 ---
 interface Props {
-  surface?: 'dark' | 'light';
   label?: string;
 }
 const { label } = Astro.props;
@@ -8,11 +7,9 @@ const { label } = Astro.props;
 
 <div class="signal-thread" aria-hidden="true">
   <span class="signal-thread__line"></span>
-  <span class="signal-thread__node">
-    <span class="signal-thread__pulse"></span>
-  </span>
-  {label && <span class="signal-thread__label t-mono">{label}</span>}
-  <span class="signal-thread__line signal-thread__line--cyan"></span>
+  <span class="signal-thread__node"></span>
+  {label && <span class="signal-thread__label">{label}</span>}
+  <span class="signal-thread__line"></span>
 </div>
 
 <style>
@@ -26,38 +23,19 @@ const { label } = Astro.props;
   .signal-thread__line {
     flex: 1;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(120, 101, 247, 0.55), rgba(53, 201, 216, 0.45));
-  }
-  .signal-thread__line--cyan {
-    background: linear-gradient(90deg, rgba(53, 201, 216, 0.45), rgba(120, 101, 247, 0.55), transparent);
+    background: var(--q-border);
   }
   .signal-thread__node {
-    position: relative;
-    width: 10px;
-    height: 10px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    background: var(--q-cyan);
-    box-shadow: 0 0 0 4px rgba(53, 201, 216, 0.16);
-  }
-  .signal-thread__pulse {
-    position: absolute;
-    inset: -4px;
-    border-radius: 50%;
-    border: 1px solid rgba(120, 101, 247, 0.75);
-    animation: qPulse 2.8s var(--ease-apple) infinite;
+    background: #FFFFFF;
   }
   .signal-thread__label {
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.05em;
-    color: var(--q-cyan);
-  }
-  @keyframes qPulse {
-    0% { transform: scale(0.9); opacity: 0.9; }
-    70% { transform: scale(1.95); opacity: 0; }
-    100% { transform: scale(1.95); opacity: 0; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .signal-thread__pulse { animation: none; opacity: 0.4; }
+    text-transform: uppercase;
+    color: var(--q-text-secondary);
   }
 </style>

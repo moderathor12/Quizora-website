@@ -2,52 +2,39 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import './islands.css';
 
-const FILES = [
+const STEPS = [
   {
-    path: 'manifest.json',
-    desc: 'Format identifier, version, packageId, timestamps, engineVersion, questionCount, and SHA-256 checksum of quiz.json.',
-    code: `{
-  "format": "quizora-quizx",
-  "formatVersion": "1.0",
-  "packageId": "a1b2c3d4-...",
-  "title": "Biology — Cell Structure",
-  "engineVersion": "2.0.0",
-  "minimumViewerVersion": "1.0.0",
-  "contentFile": "quiz.json",
-  "checksum": "sha256-hex...",
-  "questionCount": 12,
-  "hasMedia": true
-}`,
+    step: 'Create in Studio',
+    desc: 'Write your questions, choose a theme, and attach any images, audio, or video clips.',
+    preview: [
+      'Quiz: Biology — Cell Structure',
+      'Questions: 12 ready',
+      'Media: 4 images attached',
+    ],
   },
   {
-    path: 'quiz.json',
-    desc: 'Canonical schema-validated quiz payload containing theme, gameplay settings, questions (9+1 types), and media references.',
-    code: `{
-  "title": "Biology — Cell Structure",
-  "theme": "classroom",
-  "questions": [
-    {
-      "type": "multiple_choice",
-      "text": "Which organelle generates ATP?",
-      "points": 1000,
-      "timeLimitSeconds": 30
-    }
-  ]
-}`,
+    step: 'Save as .quizx',
+    desc: 'Save everything into a single .quizx file on your computer—nothing is left behind.',
+    preview: [
+      'File: biology-cell-unit.quizx',
+      'Includes: Questions, theme, and media',
+      'Ready to copy to USB or email',
+    ],
   },
   {
-    path: 'assets/',
-    desc: 'Relative forward-slash media directories: assets/images/, assets/audio/, and assets/videos/. Executable/HTML payloads are strictly rejected.',
-    code: `assets/
-├── images/   # PNG, JPG, WebP, GIF
-├── audio/    # MP3, WAV, OGG
-└── videos/   # MP4, WebM`,
+    step: 'Open in Viewer',
+    desc: 'Double-click the .quizx file on any Windows classroom PC to present offline.',
+    preview: [
+      'Opens directly in Quizora Viewer',
+      'Works with zero internet connection',
+      'Fullscreen (F11) classroom ready',
+    ],
   },
 ];
 
 export default function QuizxInspector() {
   const [selected, setSelected] = useState(0);
-  const current = FILES[selected];
+  const current = STEPS[selected];
 
   return (
     <div className="q-window">
@@ -57,58 +44,70 @@ export default function QuizxInspector() {
           <span />
           <span />
         </div>
-        <span className="q-window__title">example.quizx · Package Anatomy</span>
-        <span className="q-window__badge">ZIP · v1.0</span>
+        <span className="q-window__title">biology-cell-unit.quizx</span>
+        <span className="q-window__badge">Quiz File</span>
       </div>
       <div className="q-window__body" style={{ padding: 'clamp(18px, 3vw, 28px)' }}>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 20 }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            {FILES.map((f, idx) => (
+            {STEPS.map((f, idx) => (
               <button
-                key={f.path}
+                key={f.step}
                 type="button"
                 onClick={() => setSelected(idx)}
                 style={{
                   textAlign: 'left',
                   padding: '12px 14px',
-                  borderRadius: 10,
-                  border: `1px solid ${selected === idx ? '#7865F7' : 'rgba(166,174,195,0.16)'}`,
-                  background: selected === idx ? 'rgba(120,101,247,0.18)' : '#10162B',
-                  color: '#F4F5FA',
+                  borderRadius: 9,
+                  border: `1px solid ${selected === idx ? '#FFFFFF' : '#263247'}`,
+                  background: selected === idx ? '#19243B' : '#0D1424',
+                  color: '#FFFFFF',
                   cursor: 'pointer',
                   transition: 'border-color 160ms ease, background-color 160ms ease',
                 }}
               >
-                <div className="t-mono" style={{ fontSize: '0.875rem', fontWeight: 600 }}>{f.path}</div>
+                <div style={{ fontSize: '0.9rem', fontWeight: 600 }}>{f.step}</div>
               </button>
             ))}
-            <p style={{ margin: '8px 0 0', fontSize: '0.875rem', color: '#A6AEC3', lineHeight: 1.55 }}>
+            <p style={{ margin: '8px 0 0', fontSize: '0.9rem', color: '#AAB4C5', lineHeight: 1.55 }}>
               {current.desc}
             </p>
           </div>
 
           <AnimatePresence mode="wait">
-            <motion.pre
-              key={current.path}
+            <motion.div
+              key={current.step}
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
               transition={{ duration: 0.18 }}
-              className="t-mono"
               style={{
-                margin: 0,
-                padding: 16,
-                borderRadius: 12,
-                background: '#0B1020',
-                border: '1px solid rgba(166,174,195,0.16)',
-                color: '#F4F5FA',
-                fontSize: '0.8125rem',
-                lineHeight: 1.6,
-                overflowX: 'auto',
+                padding: 18,
+                borderRadius: 10,
+                background: '#0D1424',
+                border: '1px solid #263247',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'center',
+                gap: 10,
               }}
             >
-              <code>{current.code}</code>
-            </motion.pre>
+              {current.preview.map((line) => (
+                <div
+                  key={line}
+                  style={{
+                    padding: '10px 14px',
+                    borderRadius: 8,
+                    background: '#131C2E',
+                    border: '1px solid #263247',
+                    fontSize: '0.9rem',
+                    color: '#FFFFFF',
+                  }}
+                >
+                  {line}
+                </div>
+              ))}
+            </motion.div>
           </AnimatePresence>
         </div>
       </div>

@@ -2,29 +2,30 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import QuestionTypesExplorer from '../components/islands/QuestionTypesExplorer';
 import { QUIZORA_META } from '../data/quizora';
+import { withBase } from '../utils/paths';
 ---
 
 <BaseLayout
-  title="Features — Quizora Capabilities"
-  description="Explore Quizora 2.0.0's 9+1 question types, 5 built-in themes, native Windows offline playback, .quizx packaging, and local SQLite storage."
+  title="Features — Quizora"
+  description="Explore what you can do with Quizora Studio and Quizora Viewer: 9 question types, offline classroom presentation, media support, and .quizx files."
 >
   <section class="section section--dark" style="padding-top: calc(var(--nav-height) + 56px);">
     <div class="container">
-      <div class="section-header" style="max-width: 760px;">
-        <span class="pill pill--dark hero-anim hero-anim--1" style="width: fit-content;">Implemented Capabilities · v{QUIZORA_META.version}</span>
-        <h1 class="t-hero hero-anim hero-anim--2">Every feature built for real classrooms.</h1>
+      <div class="section-header" style="max-width: 740px;">
+        <span class="pill hero-anim hero-anim--1" style="width: fit-content;">Features · Quizora {QUIZORA_META.version}</span>
+        <h1 class="t-hero hero-anim hero-anim--2">Everything teachers need. Nothing they don’t.</h1>
         <p class="t-lead t-muted hero-anim hero-anim--3">
-          No bloated cloud dashboards. Only verified authoring, packaging, and offline presentation capabilities.
+          From flexible question formats to reliable offline presentation, every feature in Quizora is designed for real lessons.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="section section--deep">
+  <section class="section section--secondary">
     <div class="container">
       <div class="section-header reveal">
         <span class="t-eyebrow">Question Formats</span>
-        <h2 class="t-h2">9 core question types + legacy compatibility.</h2>
+        <h2 class="t-h2">9 core question types + visual prompts.</h2>
       </div>
       <div class="reveal">
         <QuestionTypesExplorer client:load />
@@ -36,25 +37,28 @@ import { QUIZORA_META } from '../data/quizora';
     <div class="container">
       <div class="grid-2 reveal-stagger">
         <article class="surface-card">
-          <span class="pill pill--dark">Studio</span>
-          <h3 class="t-h3" style="margin-top: 14px;">Authoring &amp; Management</h3>
+          <span class="pill">Quizora Studio</span>
+          <h3 class="t-h3" style="margin-top: 14px;">Create &amp; Organize</h3>
           <ul class="t-body t-muted" style="margin-top: 12px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
-            <li>Dashboard, Quiz Library (search, favorites, archive), Multi-panel Editor, Templates, Media Library</li>
-            <li>Normalized local SQLite persistence (WAL mode, zero sign-in)</li>
-            <li>5 shared themes: Classic Blue, Midnight, Minimal Light, Neon, Classroom</li>
-            <li>9+1 question types, Undo/Redo, Inspector, and Quiz Preview</li>
+            <li>Create, search, favorite, and archive quizzes locally</li>
+            <li>Save reusable quiz templates for recurring lessons</li>
+            <li>Attach images, audio clips, and videos for offline use</li>
+            <li>Preview your quiz in 5 clean visual themes before class</li>
           </ul>
         </article>
         <article class="surface-card">
-          <span class="pill pill--cyan">Viewer</span>
-          <h3 class="t-h3" style="margin-top: 14px;">Offline Presentation</h3>
+          <span class="pill">Quizora Viewer</span>
+          <h3 class="t-h3" style="margin-top: 14px;">Present &amp; Review</h3>
           <ul class="t-body t-muted" style="margin-top: 12px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
-            <li>Native Windows Rust + Slint desktop app (<code>quizora-viewer.exe</code>) with <code>.quizx</code> file association</li>
-            <li>16:9 presentation stage &amp; Fullscreen (<code>F11</code>) mode</li>
-            <li>250ms live countdown timer, deterministic &amp; time-bonus scoring, instant feedback</li>
-            <li>Local SQLite Session History, ranked Leaderboard, and Restart</li>
+            <li>Open any <code>.quizx</code> file offline with a double-click</li>
+            <li>Present on a 16:9 stage or fullscreen (<code>F11</code>)</li>
+            <li>Live countdown timers, time-bonus points, and answer explanations</li>
+            <li>Automatic results summary, leaderboard, and session history</li>
           </ul>
         </article>
+      </div>
+      <div style="margin-top: 32px;">
+        <a href={withBase('download')} class="btn btn--primary">Get Quizora</a>
       </div>
     </div>
   </section>

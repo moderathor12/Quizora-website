@@ -27,9 +27,9 @@ export default function FaqAccordion() {
                 style={{
                   fontSize: '1.35rem',
                   fontWeight: 400,
-                  color: isOpen ? '#35C9D8' : '#A6AEC3',
+                  color: isOpen ? '#FFFFFF' : '#AAB4C5',
                   transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)',
-                  transition: 'transform 240ms cubic-bezier(0.32, 0.72, 0, 1), color 200ms ease',
+                  transition: 'transform 220ms cubic-bezier(0.32, 0.72, 0, 1), color 180ms ease',
                   flexShrink: 0,
                 }}
               >

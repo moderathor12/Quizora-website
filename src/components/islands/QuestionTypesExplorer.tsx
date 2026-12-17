@@ -35,36 +35,36 @@ export default function QuestionTypesExplorer() {
             style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 28, alignItems: 'center' }}
           >
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              <span className="pill pill--cyan" style={{ width: 'fit-content' }}>
+              <span className="pill" style={{ width: 'fit-content' }}>
                 {current.shortLabel} · {current.constraint}
               </span>
               <h3 className="t-h3">{current.name}</h3>
               <p className="t-body t-muted">{current.summary}</p>
-              <p style={{ margin: 0, fontSize: '0.875rem', color: '#A6AEC3' }}>{current.sampleNote}</p>
+              <p style={{ margin: 0, fontSize: '0.875rem', color: '#AAB4C5' }}>{current.sampleNote}</p>
             </div>
 
             <div
               style={{
-                borderRadius: 14,
-                border: '1px solid rgba(166, 174, 195, 0.16)',
-                background: '#10162B',
+                borderRadius: 12,
+                border: '1px solid #263247',
+                background: '#0D1424',
                 padding: 20,
                 display: 'flex',
                 flexDirection: 'column',
                 gap: 12,
               }}
             >
-              <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#35C9D8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                Illustrative Example
+              <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#AAB4C5', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                Example Question
               </div>
-              <div style={{ fontWeight: 600, fontSize: '1rem', color: '#F4F5FA' }}>
+              <div style={{ fontWeight: 600, fontSize: '1rem', color: '#FFFFFF' }}>
                 {current.samplePrompt}
               </div>
 
               {current.id === 'multiple_choice' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {['.quizx', '.docx', '.pptx', '.csv'].map((o, i) => (
-                    <div key={o} style={{ padding: '9px 12px', borderRadius: 10, background: i === 0 ? 'rgba(34,197,94,0.14)' : '#171F38', border: `1px solid ${i === 0 ? '#22C55E' : 'rgba(166,174,195,0.16)'}`, fontSize: '0.875rem', fontWeight: 500 }}>
+                    <div key={o} style={{ padding: '9px 12px', borderRadius: 8, background: i === 0 ? 'rgba(34,197,94,0.12)' : '#131C2E', border: `1px solid ${i === 0 ? '#22C55E' : '#263247'}`, fontSize: '0.875rem', fontWeight: 500 }}>
                       {o}
                     </div>
                   ))}
@@ -73,22 +73,22 @@ export default function QuestionTypesExplorer() {
 
               {current.id === 'true_false' && (
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-                  <div style={{ padding: '12px', borderRadius: 10, background: '#171F38', border: '1px solid rgba(166,174,195,0.16)', textAlign: 'center', fontWeight: 600 }}>True</div>
-                  <div style={{ padding: '12px', borderRadius: 10, background: 'rgba(34,197,94,0.14)', border: '1px solid #22C55E', textAlign: 'center', fontWeight: 600 }}>False</div>
+                  <div style={{ padding: '12px', borderRadius: 8, background: '#131C2E', border: '1px solid #263247', textAlign: 'center', fontWeight: 600 }}>True</div>
+                  <div style={{ padding: '12px', borderRadius: 8, background: 'rgba(34,197,94,0.12)', border: '1px solid #22C55E', textAlign: 'center', fontWeight: 600 }}>False</div>
                 </div>
               )}
 
               {current.id === 'multiple_select' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {[
-                    ['PNG / JPG / WebP / GIF', true],
-                    ['MP3 / WAV / OGG', true],
-                    ['MP4 / WebM', true],
-                    ['Executable scripts (.exe)', false],
+                    ['Images (PNG, JPG, WebP, GIF)', true],
+                    ['Audio clips (MP3, WAV, OGG)', true],
+                    ['Video clips (MP4, WebM)', true],
+                    ['Live internet streams', false],
                   ].map(([label, ok]) => (
-                    <div key={String(label)} style={{ display: 'flex', justifyContent: 'space-between', padding: '9px 12px', borderRadius: 10, background: ok ? 'rgba(120,101,247,0.14)' : '#171F38', border: `1px solid ${ok ? '#7865F7' : 'rgba(166,174,195,0.16)'}`, fontSize: '0.875rem' }}>
+                    <div key={String(label)} style={{ display: 'flex', justifyContent: 'space-between', padding: '9px 12px', borderRadius: 8, background: ok ? 'rgba(255,255,255,0.08)' : '#131C2E', border: `1px solid ${ok ? '#FFFFFF' : '#263247'}`, fontSize: '0.875rem' }}>
                       <span>{label}</span>
-                      <span style={{ fontWeight: 700, color: ok ? '#35C9D8' : '#A6AEC3' }}>{ok ? 'Allowed' : 'Rejected'}</span>
+                      <span style={{ fontWeight: 700, color: ok ? '#22C55E' : '#AAB4C5' }}>{ok ? 'Included' : 'Not needed'}</span>
                     </div>
                   ))}
                 </div>
@@ -96,11 +96,11 @@ export default function QuestionTypesExplorer() {
 
               {(current.id === 'short_answer' || current.id === 'fill_in_the_blank') && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                  <div style={{ padding: '10px 14px', borderRadius: 10, background: '#171F38', border: '1.5px solid #7865F7', fontFamily: 'var(--q-font-mono)', fontSize: '0.9rem', color: '#35C9D8' }}>
-                    SQLite
+                  <div style={{ padding: '10px 14px', borderRadius: 8, background: '#131C2E', border: '1px solid #FFFFFF', fontFamily: 'var(--q-font-mono)', fontSize: '0.9rem', color: '#FFFFFF' }}>
+                    {current.id === 'short_answer' ? 'Quizora Viewer' : '.quizx'}
                   </div>
-                  <div style={{ fontSize: '0.75rem', color: '#A6AEC3' }}>
-                    Accepted: <code>sqlite</code>, <code>SQLite</code> (case-insensitive, whitespace normalized)
+                  <div style={{ fontSize: '0.75rem', color: '#AAB4C5' }}>
+                    Matches your accepted answers automatically.
                   </div>
                 </div>
               )}
@@ -108,14 +108,14 @@ export default function QuestionTypesExplorer() {
               {current.id === 'matching_pairs' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {[
-                    ['Quizora Studio', 'Create & Export .quizx'],
-                    ['Quizora Viewer', 'Present Offline on Windows'],
-                    ['manifest.json', 'Metadata & SHA-256 Checksum'],
+                    ['Quizora Studio', 'Create & edit quizzes'],
+                    ['Quizora Viewer', 'Present quizzes offline'],
+                    ['.quizx file', 'Share & open anywhere'],
                   ].map(([l, r]) => (
                     <div key={l} style={{ display: 'grid', gridTemplateColumns: '1fr auto 1fr', gap: 8, alignItems: 'center', fontSize: '0.8125rem' }}>
-                      <span style={{ padding: '8px 10px', borderRadius: 8, background: '#171F38', border: '1px solid rgba(166,174,195,0.16)', fontWeight: 600 }}>{l}</span>
-                      <span style={{ color: '#35C9D8', fontWeight: 700 }}>→</span>
-                      <span style={{ padding: '8px 10px', borderRadius: 8, background: 'rgba(120,101,247,0.14)', border: '1px solid rgba(120,101,247,0.32)' }}>{r}</span>
+                      <span style={{ padding: '8px 10px', borderRadius: 8, background: '#131C2E', border: '1px solid #263247', fontWeight: 600 }}>{l}</span>
+                      <span style={{ color: '#AAB4C5', fontWeight: 700 }}>→</span>
+                      <span style={{ padding: '8px 10px', borderRadius: 8, background: 'rgba(255,255,255,0.08)', border: '1px solid #354560' }}>{r}</span>
                     </div>
                   ))}
                 </div>
@@ -124,13 +124,13 @@ export default function QuestionTypesExplorer() {
               {current.id === 'ordering' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {[
-                    ['1', 'Author quiz in Quizora Studio'],
-                    ['2', 'Export verified .quizx package'],
-                    ['3', 'Open offline in Quizora Viewer'],
-                    ['4', 'Present & save results to SQLite'],
+                    ['1', 'Create your quiz in Quizora Studio'],
+                    ['2', 'Save it as a .quizx file'],
+                    ['3', 'Open the file in Quizora Viewer'],
+                    ['4', 'Present in class and review results'],
                   ].map(([pos, label]) => (
-                    <div key={pos} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 12px', borderRadius: 9, background: '#171F38', border: '1px solid rgba(166,174,195,0.16)', fontSize: '0.875rem' }}>
-                      <span className="t-mono" style={{ fontWeight: 700, color: '#FFB86B' }}>#{pos}</span>
+                    <div key={pos} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 12px', borderRadius: 8, background: '#131C2E', border: '1px solid #263247', fontSize: '0.875rem' }}>
+                      <span className="t-mono" style={{ fontWeight: 700, color: '#FFFFFF' }}>#{pos}</span>
                       <span>{label}</span>
                     </div>
                   ))}
@@ -144,9 +144,9 @@ export default function QuestionTypesExplorer() {
                     ['Genetics & Inheritance', '35%'],
                     ['Ecology Practice', '17%'],
                   ].map(([label, pct]) => (
-                    <div key={label} style={{ display: 'flex', justifyContent: 'space-between', padding: '9px 12px', borderRadius: 10, background: '#171F38', border: '1px solid rgba(166,174,195,0.16)', fontSize: '0.875rem' }}>
+                    <div key={label} style={{ display: 'flex', justifyContent: 'space-between', padding: '9px 12px', borderRadius: 8, background: '#131C2E', border: '1px solid #263247', fontSize: '0.875rem' }}>
                       <span>{label}</span>
-                      <span className="t-mono" style={{ fontWeight: 700, color: '#35C9D8' }}>{pct}</span>
+                      <span className="t-mono" style={{ fontWeight: 700, color: '#FFFFFF' }}>{pct}</span>
                     </div>
                   ))}
                 </div>
@@ -154,23 +154,23 @@ export default function QuestionTypesExplorer() {
 
               {current.id === 'open_ended' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                  <div style={{ padding: '12px', borderRadius: 10, background: '#171F38', border: '1px solid rgba(166,174,195,0.2)', fontSize: '0.875rem', color: '#F4F5FA', minHeight: 70 }}>
-                    Local SQLite storage prevents session loss when classroom internet drops...
+                  <div style={{ padding: '12px', borderRadius: 8, background: '#131C2E', border: '1px solid #263247', fontSize: '0.875rem', color: '#FFFFFF', minHeight: 70 }}>
+                    Mitochondria convert nutrients into usable energy (ATP) that powers cellular processes...
                   </div>
-                  <div style={{ fontSize: '0.75rem', color: '#A6AEC3' }}>
-                    Optional grading rubric &amp; character limit (maxLength)
+                  <div style={{ fontSize: '0.75rem', color: '#AAB4C5' }}>
+                    Optional grading guide and character limit.
                   </div>
                 </div>
               )}
 
               {current.id === 'image_question' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                  <div style={{ height: 96, borderRadius: 10, background: 'linear-gradient(135deg, #171F38, #5F4CE0)', color: '#F4F5FA', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.8125rem', fontWeight: 600, border: '1px solid rgba(120,101,247,0.35)' }}>
-                    Embedded Image Asset (assets/images/diagram.png)
+                  <div style={{ height: 90, borderRadius: 8, background: '#131C2E', color: '#AAB4C5', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.8125rem', fontWeight: 600, border: '1px solid #263247' }}>
+                    Attached Image Prompt
                   </div>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, fontSize: '0.8125rem' }}>
-                    <div style={{ padding: '8px 10px', borderRadius: 8, background: 'rgba(34,197,94,0.14)', border: '1px solid #22C55E', fontWeight: 600 }}>Quiz Editor</div>
-                    <div style={{ padding: '8px 10px', borderRadius: 8, background: '#171F38', border: '1px solid rgba(166,174,195,0.16)' }}>Session History</div>
+                    <div style={{ padding: '8px 10px', borderRadius: 8, background: 'rgba(34,197,94,0.12)', border: '1px solid #22C55E', fontWeight: 600 }}>Chloroplast</div>
+                    <div style={{ padding: '8px 10px', borderRadius: 8, background: '#131C2E', border: '1px solid #263247' }}>Nucleus</div>
                   </div>
                 </div>
               )}
