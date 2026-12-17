@@ -42,13 +42,12 @@ import { withBase } from '../utils/paths';
   <section class="section section--secondary" id="ecosystem">
     <div class="container">
       <div class="section-header section-header--center reveal">
-        <span class="t-eyebrow">Two Apps, One Workflow</span>
         <h2 class="t-h2">Create in Studio. Present in Viewer.</h2>
       </div>
 
       <div class="ecosystem-bridge reveal-stagger">
         <article class="surface-card ecosystem-panel">
-          <span class="pill">01 · Create</span>
+          <span class="pill">Authoring</span>
           <h3 class="t-h3" style="margin-top: 14px;">Quizora Studio</h3>
           <p class="t-body t-muted" style="margin-top: 8px;">
             Write questions, add images or audio, organize your quiz library, and save reusable templates for future lessons.
@@ -63,7 +62,7 @@ import { withBase } from '../utils/paths';
         </div>
 
         <article class="surface-card ecosystem-panel">
-          <span class="pill">02 · Present</span>
+          <span class="pill">Presentation</span>
           <h3 class="t-h3" style="margin-top: 14px;">Quizora Viewer</h3>
           <p class="t-body t-muted" style="margin-top: 8px;">
             Open any <code>.quizx</code> file on Windows and run fullscreen classroom quizzes with timers, instant feedback, and leaderboards.
@@ -76,33 +75,36 @@ import { withBase } from '../utils/paths';
     </div>
   </section>
 
-  <!-- 3. Major Benefits -->
+  <!-- 3. Major Benefits (Asymmetric Split) -->
   <section class="section section--dark" id="benefits">
     <div class="container">
-      <div class="section-header section-header--center reveal">
-        <span class="t-eyebrow">Why Teachers Choose Quizora</span>
+      <div class="section-header reveal">
         <h2 class="t-h2">Reliable in any classroom.</h2>
       </div>
 
-      <div class="grid-3 reveal-stagger">
-        <article class="surface-card">
-          <h3 class="t-h3">Works Offline</h3>
-          <p class="t-body t-muted" style="margin-top: 8px;">
-            No Wi-Fi, no accounts, and no sign-in required. Everything runs locally on your Windows PC.
+      <div class="benefits-split reveal-stagger">
+        <article class="surface-card benefits-lead">
+          <span class="pill pill--accent">100% Offline</span>
+          <h3 class="t-h2" style="margin-top: 16px; font-size: clamp(1.5rem, 2.4vw, 2rem);">No Wi-Fi. No accounts.</h3>
+          <p class="t-body t-muted" style="margin-top: 12px;">
+            Quizora Studio and Quizora Viewer run locally on your Windows PC. Prepare lessons at home and present them in any classroom—even when the school internet is down.
           </p>
         </article>
-        <article class="surface-card">
-          <h3 class="t-h3">9 Question Formats</h3>
-          <p class="t-body t-muted" style="margin-top: 8px;">
-            Use multiple choice, ordering, matching pairs, fill-in-the-blank, polls, and open-ended prompts.
-          </p>
-        </article>
-        <article class="surface-card">
-          <h3 class="t-h3">One Portable File</h3>
-          <p class="t-body t-muted" style="margin-top: 8px;">
-            Your questions, theme, images, and audio are saved together in a single <code>.quizx</code> file.
-          </p>
-        </article>
+
+        <div class="benefits-stack">
+          <article class="surface-card">
+            <h3 class="t-h3">9 Question Formats</h3>
+            <p class="t-body t-muted" style="margin-top: 8px;">
+              Use multiple choice, ordering, matching pairs, fill-in-the-blank, polls, and open-ended prompts.
+            </p>
+          </article>
+          <article class="surface-card">
+            <h3 class="t-h3">One Portable File</h3>
+            <p class="t-body t-muted" style="margin-top: 8px;">
+              Your questions, theme, images, and audio are saved together in a single <code>.quizx</code> file.
+            </p>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -111,7 +113,6 @@ import { withBase } from '../utils/paths';
   <section class="section section--secondary" id="how-it-works">
     <div class="container">
       <div class="section-header reveal">
-        <span class="t-eyebrow">How It Works</span>
         <h2 class="t-h2">Ready for class in three steps.</h2>
       </div>
       <div class="reveal">
@@ -124,7 +125,6 @@ import { withBase } from '../utils/paths';
   <section class="section section--dark" id="interactive-demo">
     <div class="container" style="max-width: 820px;">
       <div class="section-header section-header--center reveal">
-        <span class="t-eyebrow">Try It Out</span>
         <h2 class="t-h2">See how a quiz feels.</h2>
         <p class="t-lead t-muted">
           Pick an answer below for instant feedback and score updates.
@@ -157,7 +157,6 @@ import { withBase } from '../utils/paths';
   <section class="section section--dark" id="faq">
     <div class="container" style="max-width: 820px;">
       <div class="section-header section-header--center reveal">
-        <span class="t-eyebrow">FAQ</span>
         <h2 class="t-h2">Quick answers.</h2>
       </div>
       <div class="reveal">
@@ -208,8 +207,25 @@ import { withBase } from '../utils/paths';
   .ecosystem-connector {
     min-width: 140px;
   }
+  .benefits-split {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+  .benefits-lead {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .benefits-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
   @media (max-width: 960px) {
-    .ecosystem-bridge {
+    .ecosystem-bridge,
+    .benefits-split {
       grid-template-columns: 1fr;
     }
     .ecosystem-connector {

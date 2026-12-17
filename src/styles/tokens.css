@@ -5,7 +5,7 @@
 
 :root {
   /* Typography */
-  --q-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --q-font-sans: 'Onest', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --q-font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   /* Core Navy, Black & Elevated Surfaces */
