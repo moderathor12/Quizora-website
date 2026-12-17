@@ -5,33 +5,21 @@ import './islands.css';
 const STEPS = [
   {
     step: '01',
-    title: 'Create',
+    title: 'Create in Studio',
     app: 'Quizora Studio',
-    detail: 'Write questions, add images or audio, and choose a classroom theme.',
+    detail: 'Write your questions, add images or audio, and pick a classroom theme.',
   },
   {
     step: '02',
-    title: 'Save',
-    app: '.quizx File',
-    detail: 'Save your complete quiz and media into a single portable .quizx file.',
+    title: 'Save as .quizx',
+    app: 'Portable Quiz File',
+    detail: 'Save your complete quiz and media into one .quizx file you can share or put on a USB drive.',
   },
   {
     step: '03',
-    title: 'Share',
-    app: 'USB or Folder',
-    detail: 'Copy your .quizx file to a USB drive, school folder, or classroom PC.',
-  },
-  {
-    step: '04',
-    title: 'Present',
+    title: 'Present in Viewer',
     app: 'Quizora Viewer',
-    detail: 'Open the file on Windows and present fullscreen—even with no Wi-Fi.',
-  },
-  {
-    step: '05',
-    title: 'Review',
-    app: 'Results & History',
-    detail: 'See scores, class standings, and review past sessions anytime.',
+    detail: 'Open the file on Windows and run your quiz fullscreen—even with no internet.',
   },
 ];
 
@@ -61,13 +49,7 @@ export default function WorkflowAnimator() {
         />
       </div>
 
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))',
-          gap: 12,
-        }}
-      >
+      <div className="grid-3" style={{ gap: 14 }}>
         {STEPS.map((s, idx) => {
           const isActive = idx === active;
           return (
@@ -77,7 +59,7 @@ export default function WorkflowAnimator() {
               onClick={() => setActive(idx)}
               style={{
                 textAlign: 'left',
-                padding: '16px 18px',
+                padding: '18px 20px',
                 borderRadius: 12,
                 border: `1px solid ${isActive ? '#FFFFFF' : '#263247'}`,
                 background: isActive ? '#19243B' : '#131C2E',
@@ -87,9 +69,9 @@ export default function WorkflowAnimator() {
               }}
             >
               <div className="t-mono" style={{ fontSize: '0.75rem', color: isActive ? '#FFFFFF' : '#AAB4C5', marginBottom: 6 }}>
-                {s.step} · {s.app}
+                Step {s.step} · {s.app}
               </div>
-              <div style={{ fontSize: '1.1rem', fontWeight: 700 }}>{s.title}</div>
+              <div style={{ fontSize: '1.15rem', fontWeight: 700 }}>{s.title}</div>
             </button>
           );
         })}

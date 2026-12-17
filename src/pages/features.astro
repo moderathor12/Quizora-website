@@ -7,15 +7,15 @@ import { withBase } from '../utils/paths';
 
 <BaseLayout
   title="Features — Quizora"
-  description="Explore what you can do with Quizora Studio and Quizora Viewer: 9 question types, offline classroom presentation, media support, and .quizx files."
+  description="See how Quizora helps teachers prepare interactive lessons, run offline classroom quizzes, and engage students with 9 question types."
 >
   <section class="section section--dark" style="padding-top: calc(var(--nav-height) + 56px);">
     <div class="container">
-      <div class="section-header" style="max-width: 740px;">
+      <div class="section-header" style="max-width: 720px;">
         <span class="pill hero-anim hero-anim--1" style="width: fit-content;">Features · Quizora {QUIZORA_META.version}</span>
-        <h1 class="t-hero hero-anim hero-anim--2">Everything teachers need. Nothing they don’t.</h1>
+        <h1 class="t-hero hero-anim hero-anim--2">Built to make lessons more engaging.</h1>
         <p class="t-lead t-muted hero-anim hero-anim--3">
-          From flexible question formats to reliable offline presentation, every feature in Quizora is designed for real lessons.
+          From flexible question formats to stress-free classroom presentation, every feature helps you teach smoothly.
         </p>
       </div>
     </div>
@@ -24,8 +24,8 @@ import { withBase } from '../utils/paths';
   <section class="section section--secondary">
     <div class="container">
       <div class="section-header reveal">
-        <span class="t-eyebrow">Question Formats</span>
-        <h2 class="t-h2">9 core question types + visual prompts.</h2>
+        <span class="t-eyebrow">Visual Question Explorer</span>
+        <h2 class="t-h2">Choose the right question for every activity.</h2>
       </div>
       <div class="reveal">
         <QuestionTypesExplorer client:load />
@@ -35,30 +35,28 @@ import { withBase } from '../utils/paths';
 
   <section class="section section--dark">
     <div class="container">
-      <div class="grid-2 reveal-stagger">
+      <div class="grid-3 reveal-stagger">
         <article class="surface-card">
-          <span class="pill">Quizora Studio</span>
-          <h3 class="t-h3" style="margin-top: 14px;">Create &amp; Organize</h3>
-          <ul class="t-body t-muted" style="margin-top: 12px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
-            <li>Create, search, favorite, and archive quizzes locally</li>
-            <li>Save reusable quiz templates for recurring lessons</li>
-            <li>Attach images, audio clips, and videos for offline use</li>
-            <li>Preview your quiz in 5 clean visual themes before class</li>
-          </ul>
+          <h3 class="t-h3">Save Preparation Time</h3>
+          <p class="t-body t-muted" style="margin-top: 8px;">
+            Reuse quiz templates for weekly reviews and keep all your classes organized in one searchable library.
+          </p>
         </article>
         <article class="surface-card">
-          <span class="pill">Quizora Viewer</span>
-          <h3 class="t-h3" style="margin-top: 14px;">Present &amp; Review</h3>
-          <ul class="t-body t-muted" style="margin-top: 12px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
-            <li>Open any <code>.quizx</code> file offline with a double-click</li>
-            <li>Present on a 16:9 stage or fullscreen (<code>F11</code>)</li>
-            <li>Live countdown timers, time-bonus points, and answer explanations</li>
-            <li>Automatic results summary, leaderboard, and session history</li>
-          </ul>
+          <h3 class="t-h3">Keep Students Focused</h3>
+          <p class="t-body t-muted" style="margin-top: 8px;">
+            Present fullscreen on your classroom projector with clear typography, countdown timers, and instant answer reveals.
+          </p>
+        </article>
+        <article class="surface-card">
+          <h3 class="t-h3">Teach Without Internet</h3>
+          <p class="t-body t-muted" style="margin-top: 8px;">
+            Images, audio, and video stay bundled inside your <code>.quizx</code> file so your lesson never stalls on weak Wi-Fi.
+          </p>
         </article>
       </div>
       <div style="margin-top: 32px;">
-        <a href={withBase('download')} class="btn btn--primary">Get Quizora</a>
+        <a href={withBase('download')} class="btn btn--primary">Download Quizora</a>
       </div>
     </div>
   </section>

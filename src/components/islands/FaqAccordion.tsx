@@ -2,12 +2,17 @@ import { useState } from 'react';
 import { FAQ_ITEMS } from '../../data/quizora';
 import './islands.css';
 
-export default function FaqAccordion() {
+interface Props {
+  limit?: number;
+}
+
+export default function FaqAccordion({ limit }: Props) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const items = limit ? FAQ_ITEMS.slice(0, limit) : FAQ_ITEMS;
 
   return (
     <div className="q-faq-list">
-      {FAQ_ITEMS.map((item, idx) => {
+      {items.map((item, idx) => {
         const isOpen = openIndex === idx;
         const panelId = `faq-panel-${idx}`;
         const triggerId = `faq-trigger-${idx}`;

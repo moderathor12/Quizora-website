@@ -5,12 +5,14 @@ import { withBase } from '../utils/paths';
 const currentPath = Astro.url.pathname;
 
 const navLinks = [
+  { label: 'Home', href: withBase('') },
   { label: 'Studio', href: withBase('studio') },
   { label: 'Viewer', href: withBase('viewer') },
   { label: 'Features', href: withBase('features') },
-  { label: '.quizx', href: withBase('quizx') },
-  { label: 'Docs', href: withBase('docs') },
+  { label: 'Help Center', href: withBase('docs') },
 ];
+
+const isHome = currentPath === withBase('') || currentPath === withBase('').replace(/\/$/, '');
 ---
 
 <header class="q-nav" id="q-navbar" data-scrolled="false">
@@ -20,8 +22,11 @@ const navLinks = [
     </a>
 
     <nav class="q-nav__links" aria-label="Primary">
-      {navLinks.map((item) => {
-        const isActive = currentPath === item.href || currentPath === `${item.href}/`;
+      {navLinks.map((item, idx) => {
+        const isActive =
+          idx === 0
+            ? isHome
+            : currentPath === item.href || currentPath === `${item.href}/`;
         return (
           <a
             href={item.href}
@@ -55,13 +60,10 @@ const navLinks = [
 
   <div class="q-drawer" id="q-mobile-drawer" hidden>
     <nav class="q-drawer__nav" aria-label="Mobile Navigation">
-      <a href={withBase('')} class="q-drawer__link">Home</a>
       {navLinks.map((item) => (
         <a href={item.href} class="q-drawer__link">{item.label}</a>
       ))}
-      <a href={withBase('faq')} class="q-drawer__link">FAQ</a>
-      <a href={withBase('about')} class="q-drawer__link">About</a>
-      <a href={withBase('download')} class="btn btn--primary-dark q-drawer__cta">Download Quizora</a>
+      <a href={withBase('download')} class="btn btn--primary-dark q-drawer__cta">Download</a>
     </nav>
   </div>
 </header>
@@ -79,7 +81,7 @@ const navLinks = [
   }
 
   .q-nav[data-scrolled='true'] {
-    background-color: var(--q-nav-glass);
+    background-color: var(--q-nav-surface);
     backdrop-filter: saturate(170%) blur(14px);
     -webkit-backdrop-filter: saturate(170%) blur(14px);
     border-bottom-color: var(--q-border);
@@ -117,7 +119,7 @@ const navLinks = [
     padding: 6px 14px;
     font-size: 0.9375rem;
     font-weight: 500;
-    color: var(--q-text-muted);
+    color: var(--q-text-secondary);
     border-radius: var(--radius-pill);
     transition: color var(--dur-fast) var(--ease-apple),
       background-color var(--dur-fast) var(--ease-apple);

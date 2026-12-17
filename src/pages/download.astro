@@ -10,48 +10,48 @@ import { withBase } from '../utils/paths';
 >
   <section class="section section--dark" style="padding-top: calc(var(--nav-height) + 56px);">
     <div class="container">
-      <div class="section-header" style="max-width: 740px;">
+      <div class="section-header" style="max-width: 720px;">
         <span class="pill hero-anim hero-anim--1" style="width: fit-content;">Download · Quizora {QUIZORA_META.version}</span>
-        <h1 class="t-hero hero-anim hero-anim--2">Get Quizora for Windows.</h1>
+        <h1 class="t-hero hero-anim hero-anim--2">Download Quizora for Windows.</h1>
         <p class="t-lead t-muted hero-anim hero-anim--3">
-          Both <strong>Quizora Studio</strong> (to create quizzes) and <strong>Quizora Viewer</strong> (to present offline) are included together for {QUIZORA_META.viewerPlatform}.
+          Includes both <strong>Quizora Studio</strong> and <strong>Quizora Viewer</strong> for {QUIZORA_META.viewerPlatform}.
         </p>
       </div>
 
       <div class="grid-2 reveal-stagger">
-        <article class="surface-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 20px;">
+        <!-- Primary Choice: Windows Installer -->
+        <article class="surface-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 22px; border-color: #FFFFFF;">
           <div>
-            <span class="pill">{QUIZORA_META.setupArtifact.size} · Recommended</span>
+            <span class="pill pill--accent">Recommended · {QUIZORA_META.setupArtifact.size}</span>
             <h2 class="t-h3" style="margin-top: 14px;">Windows Installer</h2>
             <p class="t-body t-muted" style="margin-top: 8px;">
-              Installs both Quizora Studio and Quizora Viewer, adds Start Menu shortcuts, and lets you open <code>.quizx</code> files with a double-click.
+              Best for most teachers and classroom PCs. Installs Studio and Viewer, adds Start Menu shortcuts, and lets you open <code>.quizx</code> files with a double-click.
             </p>
             <dl style="margin-top: 16px; display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; font-size: 0.875rem;">
               <dt class="t-muted">File</dt><dd class="t-mono" style="margin: 0;">{QUIZORA_META.setupArtifact.filename}</dd>
-              <dt class="t-muted">Version</dt><dd class="t-mono" style="margin: 0;">{QUIZORA_META.version}</dd>
               <dt class="t-muted">System</dt><dd style="margin: 0;">{QUIZORA_META.viewerPlatform} (64-bit)</dd>
             </dl>
           </div>
           <a href={QUIZORA_META.releasesUrl} target="_blank" rel="noopener noreferrer" class="btn btn--primary" style="width: 100%;">
-            Download from GitHub Releases
+            Download Windows Installer
           </a>
         </article>
 
-        <article class="surface-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 20px;">
+        <!-- Alternative Choice: Portable ZIP -->
+        <article class="surface-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 22px;">
           <div>
-            <span class="pill">{QUIZORA_META.portableArtifact.size} · USB-Ready</span>
-            <h2 class="t-h3" style="margin-top: 14px;">Portable Package (ZIP)</h2>
+            <span class="pill">Alternative · {QUIZORA_META.portableArtifact.size}</span>
+            <h2 class="t-h3" style="margin-top: 14px;">Portable ZIP Package</h2>
             <p class="t-body t-muted" style="margin-top: 8px;">
-              No installation needed. Extract the folder to your computer or a USB drive and run Quizora Studio or Quizora Viewer right away.
+              No installation needed. Extract the ZIP folder to a computer or USB drive and run Quizora Studio or Quizora Viewer directly.
             </p>
             <dl style="margin-top: 16px; display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; font-size: 0.875rem;">
               <dt class="t-muted">File</dt><dd class="t-mono" style="margin: 0;">{QUIZORA_META.portableArtifact.filename}</dd>
-              <dt class="t-muted">Version</dt><dd class="t-mono" style="margin: 0;">{QUIZORA_META.version}</dd>
               <dt class="t-muted">Includes</dt><dd style="margin: 0;">Quizora Studio + Quizora Viewer</dd>
             </dl>
           </div>
           <a href={QUIZORA_META.releasesUrl} target="_blank" rel="noopener noreferrer" class="btn btn--secondary-dark" style="width: 100%;">
-            View Portable Release
+            Download Portable ZIP
           </a>
         </article>
       </div>
@@ -59,36 +59,21 @@ import { withBase } from '../utils/paths';
   </section>
 
   <section class="section section--secondary">
-    <div class="container" style="max-width: 840px;">
+    <div class="container" style="max-width: 820px;">
       <div class="section-header reveal">
-        <span class="t-eyebrow">Quick Installation</span>
-        <h2 class="t-h2">How to get started in 3 steps.</h2>
+        <span class="t-eyebrow">Installation Notes</span>
+        <h2 class="t-h2">Helpful tips before you install.</h2>
       </div>
-      <div class="grid-3 reveal-stagger">
-        <article class="surface-card">
-          <div class="t-mono t-muted" style="font-size: 0.8125rem;">Step 01</div>
-          <h3 class="t-h3" style="margin-top: 6px;">Download</h3>
-          <p class="t-body t-muted" style="margin-top: 8px;">
-            Choose the Windows Installer for a standard setup, or the Portable ZIP to run from a folder or USB drive.
-          </p>
-        </article>
-        <article class="surface-card">
-          <div class="t-mono t-muted" style="font-size: 0.8125rem;">Step 02</div>
-          <h3 class="t-h3" style="margin-top: 6px;">Create a Quiz</h3>
-          <p class="t-body t-muted" style="margin-top: 8px;">
-            Open Quizora Studio, add your questions and media, and save your quiz as a <code>.quizx</code> file.
-          </p>
-        </article>
-        <article class="surface-card">
-          <div class="t-mono t-muted" style="font-size: 0.8125rem;">Step 03</div>
-          <h3 class="t-h3" style="margin-top: 6px;">Present Offline</h3>
-          <p class="t-body t-muted" style="margin-top: 8px;">
-            Open your <code>.quizx</code> file in Quizora Viewer and press <code>F11</code> for fullscreen classroom presentation.
-          </p>
-        </article>
-      </div>
-      <div style="margin-top: 24px;">
-        <a href={withBase('docs')} class="btn btn--secondary-dark">Read Full User Guide →</a>
+      <div class="surface-card reveal" style="display: flex; flex-direction: column; gap: 12px;">
+        <p class="t-body t-muted">
+          <strong>Windows SmartScreen notice:</strong> Current 2.0.0 releases are unsigned. If Windows shows a SmartScreen prompt when opening the installer, click <em>More info</em> and then <em>Run anyway</em>.
+        </p>
+        <p class="t-body t-muted">
+          <strong>Need step-by-step instructions?</strong> Visit the Help Center for installation, quiz creation, and classroom presentation guides.
+        </p>
+        <div style="margin-top: 6px;">
+          <a href={withBase('docs')} class="btn btn--secondary-dark">Open Help Center →</a>
+        </div>
       </div>
     </div>
   </section>

@@ -2,11 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SignalThread from '../components/SignalThread.astro';
 import HeroStage from '../components/islands/HeroStage';
-import StudioShowcase from '../components/islands/StudioShowcase';
 import InteractiveQuizDemo from '../components/islands/InteractiveQuizDemo';
-import ViewerShowcase from '../components/islands/ViewerShowcase';
 import WorkflowAnimator from '../components/islands/WorkflowAnimator';
-import QuestionTypesExplorer from '../components/islands/QuestionTypesExplorer';
 import FaqAccordion from '../components/islands/FaqAccordion';
 import { QUIZORA_META } from '../data/quizora';
 import { withBase } from '../utils/paths';
@@ -16,7 +13,7 @@ import { withBase } from '../utils/paths';
   title="Quizora — Make Learning More Interactive"
   description="Create engaging quizzes with Quizora Studio and bring them to life with Quizora Viewer — even offline."
 >
-  <!-- Section 1: Hero -->
+  <!-- 1. Hero -->
   <section class="section section--dark hero-section">
     <div class="container">
       <div class="hero-header">
@@ -41,15 +38,12 @@ import { withBase } from '../utils/paths';
     </div>
   </section>
 
-  <!-- Section 2: Studio & Viewer Introduction -->
+  <!-- 2. Studio and Viewer Showcase -->
   <section class="section section--secondary" id="ecosystem">
     <div class="container">
       <div class="section-header section-header--center reveal">
-        <span class="t-eyebrow">One Complete Quiz Ecosystem</span>
+        <span class="t-eyebrow">Two Apps, One Workflow</span>
         <h2 class="t-h2">Create in Studio. Present in Viewer.</h2>
-        <p class="t-lead t-muted">
-          Prepare your quizzes at your own pace, save them as a single file, and run them in any classroom without relying on internet access.
-        </p>
       </div>
 
       <div class="ecosystem-bridge reveal-stagger">
@@ -57,7 +51,7 @@ import { withBase } from '../utils/paths';
           <span class="pill">01 · Create</span>
           <h3 class="t-h3" style="margin-top: 14px;">Quizora Studio</h3>
           <p class="t-body t-muted" style="margin-top: 8px;">
-            Design quizzes, edit questions, organize your library, attach images or audio, and save reusable templates for future lessons.
+            Write questions, add images or audio, organize your quiz library, and save reusable templates for future lessons.
           </p>
           <div style="margin-top: 20px;">
             <a href={withBase('studio')} class="btn btn--secondary-dark">Explore Studio →</a>
@@ -72,7 +66,7 @@ import { withBase } from '../utils/paths';
           <span class="pill">02 · Present</span>
           <h3 class="t-h3" style="margin-top: 14px;">Quizora Viewer</h3>
           <p class="t-body t-muted" style="margin-top: 8px;">
-            Open any <code>.quizx</code> quiz file on Windows and present fullscreen in class with a live countdown timer, instant feedback, and leaderboards.
+            Open any <code>.quizx</code> file on Windows and run fullscreen classroom quizzes with timers, instant feedback, and leaderboards.
           </p>
           <div style="margin-top: 20px;">
             <a href={withBase('viewer')} class="btn btn--secondary-dark">Explore Viewer →</a>
@@ -82,61 +76,58 @@ import { withBase } from '../utils/paths';
     </div>
   </section>
 
-  <!-- Section 3: Main Benefits -->
+  <!-- 3. Major Benefits -->
   <section class="section section--dark" id="benefits">
     <div class="container">
       <div class="section-header section-header--center reveal">
-        <span class="t-eyebrow">Why Quizora</span>
-        <h2 class="t-h2">Built for real classrooms.</h2>
+        <span class="t-eyebrow">Why Teachers Choose Quizora</span>
+        <h2 class="t-h2">Reliable in any classroom.</h2>
       </div>
 
       <div class="grid-3 reveal-stagger">
         <article class="surface-card">
-          <h3 class="t-h3">Works Completely Offline</h3>
+          <h3 class="t-h3">Works Offline</h3>
           <p class="t-body t-muted" style="margin-top: 8px;">
-            No Wi-Fi, no account, and no sign-in required. Your quizzes, media, and results stay right on your computer.
+            No Wi-Fi, no accounts, and no sign-in required. Everything runs locally on your Windows PC.
           </p>
         </article>
         <article class="surface-card">
-          <h3 class="t-h3">9 Interactive Question Types</h3>
+          <h3 class="t-h3">9 Question Formats</h3>
           <p class="t-body t-muted" style="margin-top: 8px;">
-            Go beyond multiple choice with ordering, matching pairs, fill-in-the-blank, classroom polls, and open-ended prompts.
+            Use multiple choice, ordering, matching pairs, fill-in-the-blank, polls, and open-ended prompts.
           </p>
         </article>
         <article class="surface-card">
-          <h3 class="t-h3">Portable .quizx Files</h3>
+          <h3 class="t-h3">One Portable File</h3>
           <p class="t-body t-muted" style="margin-top: 8px;">
-            Save an entire quiz—including images, audio, and video—into one file you can copy to a USB drive or share with colleagues.
+            Your questions, theme, images, and audio are saved together in a single <code>.quizx</code> file.
           </p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- Section 4: Quizora Studio Preview -->
-  <section class="section section--secondary" id="studio-showcase">
+  <!-- 4. How Quizora Works in Three Steps -->
+  <section class="section section--secondary" id="how-it-works">
     <div class="container">
       <div class="section-header reveal">
-        <span class="t-eyebrow">Quizora Studio</span>
-        <h2 class="t-h2">Everything you need to prepare great quizzes.</h2>
-        <p class="t-lead t-muted">
-          Explore the views inside Quizora Studio—from organizing your quiz library to choosing themes and adding media.
-        </p>
+        <span class="t-eyebrow">How It Works</span>
+        <h2 class="t-h2">Ready for class in three steps.</h2>
       </div>
       <div class="reveal">
-        <StudioShowcase client:visible />
+        <WorkflowAnimator client:visible />
       </div>
     </div>
   </section>
 
-  <!-- Section 5: Try a Quick Quiz -->
+  <!-- 5. Interactive Quiz Preview -->
   <section class="section section--dark" id="interactive-demo">
-    <div class="container" style="max-width: 840px;">
+    <div class="container" style="max-width: 820px;">
       <div class="section-header section-header--center reveal">
-        <span class="t-eyebrow">Interactive Preview</span>
-        <h2 class="t-h2">Try a quick quiz right here.</h2>
+        <span class="t-eyebrow">Try It Out</span>
+        <h2 class="t-h2">See how a quiz feels.</h2>
         <p class="t-lead t-muted">
-          Click an answer to see instant feedback, explanations, and live score updates.
+          Pick an answer below for instant feedback and score updates.
         </p>
       </div>
       <div class="reveal">
@@ -145,77 +136,35 @@ import { withBase } from '../utils/paths';
     </div>
   </section>
 
-  <!-- Section 6: Quizora Viewer Preview -->
-  <section class="section section--secondary" id="viewer-showcase">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="t-eyebrow">Quizora Viewer</span>
-        <h2 class="t-h2">Designed for the classroom screen.</h2>
-        <p class="t-lead t-muted">
-          Open a <code>.quizx</code> file, switch to fullscreen, and guide your class through questions, timers, and results.
-        </p>
-      </div>
-      <div class="reveal">
-        <ViewerShowcase client:visible />
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 7: How It Works -->
-  <section class="section section--dark" id="how-it-works">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="t-eyebrow">How It Works</span>
-        <h2 class="t-h2">From idea to classroom in five simple steps.</h2>
-      </div>
-      <div class="reveal">
-        <WorkflowAnimator client:visible />
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 8: Question Types -->
-  <section class="section section--secondary" id="question-types">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="t-eyebrow">Question Formats</span>
-        <h2 class="t-h2">A format for every lesson.</h2>
-        <p class="t-lead t-muted">
-          Select any question type below to see how it works and view an example.
-        </p>
-      </div>
-      <div class="reveal">
-        <QuestionTypesExplorer client:visible />
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 9: Download CTA -->
+  <!-- 6. Final Download CTA -->
   <section class="section section--black" id="download">
     <div class="container">
       <div class="section-header section-header--center reveal">
         <span class="pill">Quizora {QUIZORA_META.version} · {QUIZORA_META.viewerPlatform}</span>
-        <h2 class="t-h2">Ready for your next class.</h2>
+        <h2 class="t-h2">Ready for your next lesson.</h2>
         <p class="t-lead t-muted">
-          Download the Windows installer or portable package—both include Quizora Studio and Quizora Viewer.
+          Download Quizora for Windows—Studio and Viewer are both included.
         </p>
         <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px;">
-          <a href={withBase('download')} class="btn btn--primary">Get Quizora</a>
-          <a href={withBase('docs')} class="btn btn--secondary-dark">Read Getting Started Guide</a>
+          <a href={withBase('download')} class="btn btn--primary">Download for Windows</a>
+          <a href={withBase('docs')} class="btn btn--secondary-dark">Help Center</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Section 10: FAQ Preview -->
+  <!-- 7. Short FAQ -->
   <section class="section section--dark" id="faq">
-    <div class="container" style="max-width: 840px;">
+    <div class="container" style="max-width: 820px;">
       <div class="section-header section-header--center reveal">
         <span class="t-eyebrow">FAQ</span>
-        <h2 class="t-h2">Common questions.</h2>
+        <h2 class="t-h2">Quick answers.</h2>
       </div>
       <div class="reveal">
-        <FaqAccordion client:visible />
+        <FaqAccordion client:visible limit={4} />
+      </div>
+      <div style="text-align: center; margin-top: 24px;">
+        <a href={withBase('faq')} class="btn btn--secondary-dark">View All Questions →</a>
       </div>
     </div>
   </section>
